@@ -75,6 +75,8 @@ html[data-font="b"] em.it,html[data-font="c"] em.it{font-style:normal}
 .hero__ctas{display:flex;justify-content:center;gap:12px;margin-top:34px;opacity:0;animation:fade .9s .6s var(--ease) forwards}
 .hero__trust{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 28px;margin-top:30px;font-size:14px;color:var(--muted);opacity:0;animation:fade .9s .75s var(--ease) forwards}
 .hero__trust span{display:flex;align-items:center;gap:8px}
+.mq{display:contents}
+.mq-clone{display:none!important}
 .hero__trust span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--olive)}
 @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes float{50%{transform:translateY(-12px)}}
@@ -305,6 +307,7 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
 .plan li{display:flex;gap:10px;align-items:flex-start}
 .plan li svg{flex:none;width:20px;height:20px;margin-top:1px;color:var(--olive)}
 .plan .btn{margin-top:auto;justify-content:center}
+.plan__why{margin:-10px 0 20px;padding:10px 12px;border-radius:12px;background:var(--olive-tint);font-size:13.5px;line-height:1.4;color:var(--olive-deep)}
 .plan--hot{background:var(--olive-dark);color:#f3f1e8;border-color:var(--olive-dark);transform:translateY(-14px);box-shadow:var(--shadow-lg)}
 .plan--hot.reveal{transform:translateY(14px)}
 .plan--hot.reveal.in,.plan--hot{transform:translateY(-14px)}
@@ -318,6 +321,25 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
 .prices__note svg{width:18px;height:18px;color:var(--olive)}
 .prices__extra{margin:28px auto 0;max-width:760px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;border-radius:20px;border:1.5px dashed var(--olive-mid);background:var(--olive-tint)}
 .prices__extra b{font-family:var(--display);font-weight:var(--d-weight);font-size:26px;letter-spacing:-.03em;font-variation-settings:var(--d-axes)}
+
+/* ABOUT */
+.about{padding:40px var(--gut) 0}
+.about__panel{position:relative;overflow:hidden;max-width:1500px;margin:0 auto;border-radius:36px;background:radial-gradient(90% 90% at 100% 0%,#3d4719 0%,var(--olive-dark) 45%,var(--olive-abyss) 100%);color:#f4f2ea;padding:clamp(40px,6vw,90px) clamp(24px,6vw,90px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
+.about__panel::after{content:"";position:absolute;left:-10%;bottom:-40%;width:55%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(180,191,114,.22),transparent 65%);pointer-events:none}
+.about__photo{position:relative;z-index:1;margin:0}
+.about__photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:28px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.about__photo figcaption{margin-top:12px;font-size:14px;color:#b9bfa6}
+.about__copy{position:relative;z-index:1}
+.about__copy h2{font-size:clamp(40px,5vw,72px);color:#fff}
+.about__copy h2 span{display:block;color:var(--olive-mid)}
+.about__copy p{margin-top:20px;font-size:18px;line-height:1.6;color:#d6d9c8;max-width:520px}
+.about__credits{display:grid;gap:10px;margin-top:32px}
+.about__credit{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:background .3s}
+.about__credit:hover{background:rgba(255,255,255,.11)}
+.about__ico{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(180,191,114,.18);color:var(--olive-mid)}
+.about__ico svg{width:18px;height:18px}
+.about__credit dt{font-weight:600;color:#fff}
+.about__credit dd{font-size:14px;color:var(--olive-mid);text-align:right}
 
 /* FAQ */
 .faq__grid{display:grid;grid-template-columns:4fr 7fr;gap:clamp(32px,6vw,100px);align-items:start}
@@ -395,6 +417,7 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
 
 
 @keyframes fstep{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes mq{to{transform:translateX(-50%)}}
 /* responsive */
 @media (max-width:1180px){
   .s1,.s4{display:none}
@@ -431,6 +454,7 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
   .who{bottom:5vh}
   .svc-dots{display:flex}
   .plans{display:flex;gap:14px;max-width:none;margin:40px calc(-1 * var(--gut)) 0;padding:30px 13vw 18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .plans{align-items:flex-start}
   .plans::-webkit-scrollbar{display:none}
   .plan{flex:0 0 74vw;max-width:360px;scroll-snap-align:center;scroll-snap-stop:always}
   .plan.reveal,.plan.reveal.in{opacity:1}
@@ -442,7 +466,33 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
   .plan-dots button[aria-selected="true"]{width:24px;border-radius:5px;background:var(--olive-deep)}
   .plan--hot,.plan--hot.reveal.in{transform:none}.plan--hot:hover{transform:translateY(-4px)}
   .prices__extra{flex-direction:column;text-align:center}
+  .hero__trust,.prices__note{flex-wrap:nowrap;justify-content:flex-start;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .hero__trust{margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut))}
+  .mq{display:flex;gap:28px;width:max-content;flex:none;padding-right:28px;animation:mq 22s linear infinite}
+  .mq > *{white-space:nowrap;flex:none}
+  .mq-clone{display:flex!important}
+  .prices__note{margin-top:28px}
+  .plan{padding:22px 20px 20px;border-radius:24px}
+  .plan__name{font-size:23px}
+  .plan__for{font-size:13.5px;min-height:0;margin-top:4px;line-height:1.4}
+  .plan__price{margin-top:12px}
+  .plan__price strong{font-size:46px}
+  .plan__terms{font-size:13px;margin-top:2px}
+  .plan__fee{margin-top:12px;padding:10px 14px;font-size:14px}
+  .plan__fee b{font-size:20px}
+  .plan ul{margin:14px 0 16px;gap:6px;font-size:14px;line-height:1.35}
+  .plan li svg{width:17px;height:17px}
+  .plan__why{margin:-6px 0 14px;font-size:12.5px;padding:8px 10px}
+  .plan .btn{height:46px}
+  .badge{width:70px;height:70px;font-size:11.5px;top:-18px;right:16px}
   .faq__grid{grid-template-columns:1fr}
+  .about{padding-top:20px}
+  .about__panel{grid-template-columns:1fr;border-radius:24px;gap:28px}
+  .about__photo img{aspect-ratio:1;border-radius:20px}
+  .about__copy p{font-size:16.5px}
+  .about__credit{grid-template-columns:auto 1fr;border-radius:18px;row-gap:2px}
+  .about__credit dd{grid-column:2;text-align:left;font-size:13.5px}
+  .about__ico{grid-row:span 2}
   .faq__side{position:static}
   .contact__panel{grid-template-columns:1fr;border-radius:24px}
   .form__row{grid-template-columns:1fr}
@@ -489,6 +539,7 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
       <a href="#proces">Procés</a>
       <a href="#com-treballem">Com treballem</a>
       <a href="#preus">Preus</a>
+      <a href="#qui-soc">Qui sóc</a>
       <a href="#preguntes">Preguntes</a>
     </nav>
     <a class="btn btn--dark" href="#contacte">Demana la proposta</a>
@@ -692,18 +743,19 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
         </article>
         <article class="plan reveal">
           <h3 class="plan__name">Premium</h3>
-          <p class="plan__for">Per a cases que volen omplir més i rebre hostes de fora.</p>
+          <p class="plan__for">Per a cases amb diverses unitats o que volen més hostes de fora.</p>
           <p class="plan__price"><strong>1.490 €</strong></p>
           <p class="plan__terms">o 3 terminis de 497 €</p>
           <div class="plan__fee"><span>Quota mensual</span><b>69 €</b></div>
           <ul>
-            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Tot el Complet, en quatre idiomes</li>
-            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Posicionament local a Google</li>
-            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Extres a la reserva: esmorzar, llenya…</li>
-            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Club d'hostes i petició de ressenyes</li>
-            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Revisió anual de tarifes i fitxes</li>
-            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Dos canvis a la web cada mes</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Tot el Complet</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Fins a 4 cases o apartaments, cadascun amb el seu calendari</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Web en català, castellà, anglès i francès</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Més ressenyes a Google, demanades soles després de cada estada</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Venda d'extres a la reserva: esmorzar, llenya, sortida tardana</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Dos canvis al mes i una revisió de temporada amb tu</li>
           </ul>
+          <p class="plan__why">20 € al mes més que el Complet: menys que la comissió de Booking d'una sola reserva.</p>
           <a class="btn btn--ghost" href="#contacte">Vull el Premium</a>
         </article>
       </div>
@@ -719,6 +771,26 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
       </div>
     </div>
   </section>
+  <!-- ABOUT: qui hi ha darrere -->
+  <section class="about" id="qui-soc" aria-labelledby="about-h">
+    <div class="about__panel">
+      <figure class="about__photo reveal">
+        <img src="img/carles.jpg" alt="Carles Serra, fundador de Sojorn, somrient amb una samarreta negra" width="900" height="900" loading="lazy">
+        <figcaption>Carles Serra, Sojorn.</figcaption>
+      </figure>
+      <div class="about__copy reveal">
+        <h2 id="about-h">Sóc en Carles. <span>Parles sempre amb mi.</span></h2>
+        <p>Sojorn és un estudi petit. Dissenyo i programo cada web, hi connecto les reserves i la paperassa, i sóc qui t'agafa el telèfon quan cal un canvi.</p>
+        <p>Sense intermediaris ni centraletes: el que parlem és el que faig, i si alguna cosa falla, saps a qui escriure.</p>
+        <dl class="about__credits">
+          <div class="about__credit"><span class="about__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16v12H4z"/><path d="M4 10h16M9 14h3"/></svg></span><dt>Disseny i experiència</dt><dd>Webs clares i bonites, pensades per al mòbil</dd></div>
+          <div class="about__credit"><span class="about__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><dt>Enginyeria frontend</dt><dd>Ràpides, fetes a mida i fàcils de fer créixer</dd></div>
+          <div class="about__credit"><span class="about__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><dt>Reserves i paperassa</dt><dd>Check-in, Mossos, taxa i calendari connectats</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
   <div class="endstack" id="endstack">
   <!-- FAQ -->
   <section class="sec faq" id="preguntes" aria-labelledby="faq-h">
@@ -836,9 +908,22 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
     $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
       const id = a.getAttribute('href'); if (id.length < 2) return;
       const el = $(id); if (!el) return;
-      e.preventDefault(); lenis.scrollTo(el, { duration: 1.4 });
+      e.preventDefault();
+      // sticky sections report where they are stuck, so aim at what holds them
+      const target = id === '#top' ? 0 : id === '#preguntes' ? $('#endstack') : el;
+      lenis.scrollTo(target, { duration: 1.4 });
     }));
   }
+
+
+  // phones: the short reassurance rows glide on one line
+  $$('.hero__trust, .prices__note').forEach(row => {
+    const track = document.createElement('div'); track.className = 'mq';
+    const items = [...row.children];
+    items.forEach(it => track.appendChild(it));
+    items.forEach(it => { const c = it.cloneNode(true); c.classList.add('mq-clone'); c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
+    row.appendChild(track);
+  });
 
   // reveal
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
