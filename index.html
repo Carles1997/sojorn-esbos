@@ -80,7 +80,7 @@ html[data-font="b"] em.it,html[data-font="c"] em.it{font-style:normal}
 @keyframes float{50%{transform:translateY(-12px)}}
 
 /* WORK — webs que hem fet (pinned) */
-.work{position:relative;z-index:2;height:340vh}
+.work{position:relative;z-index:2;height:420vh}
 .work__panel{box-shadow:0 -30px 80px -30px rgba(20,24,9,.5)}
 .work .stage{padding:0}
 .work__panel{--k:1;position:absolute;top:calc(var(--k) * 14px);bottom:calc(var(--k) * 14px);left:calc(var(--k) * max(var(--gut), (100% - 1500px) / 2));right:calc(var(--k) * max(var(--gut), (100% - 1500px) / 2));border-radius:calc(var(--k) * 36px);overflow:hidden;isolation:isolate;background:var(--olive-dark);container-type:inline-size;box-shadow:0 -30px 70px -40px rgba(20,24,9,.6)}
@@ -95,7 +95,11 @@ html[data-font="b"] em.it,html[data-font="c"] em.it{font-style:normal}
 .wt .w2{left:40%;top:37%;color:transparent;-webkit-text-stroke:max(1.5px,.14cqw) var(--olive-mid);font-style:italic}
 html[data-font="b"] .wt .w2,html[data-font="c"] .wt .w2{font-style:normal}
 .wt .w3{left:22%;top:65%}
-.wt .w3 i{font-style:normal;color:var(--olive-mid)}
+.wt.front{z-index:6}
+.dslot{display:inline-block;position:relative;width:.19em;height:.19em;margin-left:.04em;vertical-align:baseline}
+.drop{position:absolute;inset:0;border-radius:50%;background:var(--olive-mid);will-change:transform;transition:background .6s var(--ease)}
+.drop.soft{background:var(--olive-soft)}
+.opener{position:absolute;inset:0;z-index:30;background:var(--olive-soft);clip-path:circle(0px at 50% 80%);pointer-events:none;visibility:hidden}
 .wcards{position:absolute;inset:0;z-index:3;list-style:none;will-change:transform}
 .wc{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--w) * 1cqw * var(--wm,1));z-index:var(--z,3);will-change:transform,opacity}
 .wc__in{display:block;transform:rotate(var(--r,0deg));transition:transform .5s var(--ease)}
@@ -121,7 +125,6 @@ html[data-font="b"] .winfo h2 em,html[data-font="c"] .winfo h2 em{font-style:nor
 
 /* BUILD */
 .build{position:relative;height:440vh;background:var(--olive-soft)}
-.build::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0,var(--olive-soft) 260px);pointer-events:none}
 
 .build__wrap{position:relative;width:100%;max-width:min(1440px,calc(340px + 56px + (100svh - 250px) * 1.9 + 2 * var(--gut)))}
 .build__title{font-size:clamp(34px,4.5vw,70px);white-space:nowrap;margin-bottom:clamp(22px,4vh,44px)}
@@ -397,7 +400,7 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
   .nav__bar{gap:12px;padding-left:16px}
   .nav .btn{margin-left:auto}
   .hero{padding-top:130px}
-  .work{height:310vh}
+  .work{height:380vh}
   .work__panel{border-radius:calc(var(--k) * 24px)}
   .wt{font-size:17cqw}
   .wt .w1{left:5%;top:8%}.wt .w2{left:28%;top:40%}.wt .w3{left:8%;top:74%}
@@ -475,7 +478,7 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
     <div class="stage">
       <div class="work__panel" id="wpanel">
         <div class="work__bg" aria-hidden="true"></div>
-        <h2 class="wt disp" id="webs-h" aria-label="Webs que hem fet"><span class="w1" aria-hidden="true">Webs que</span><span class="w2" aria-hidden="true">hem</span><span class="w3" aria-hidden="true">fet<i>.</i></span></h2>
+        <h2 class="wt disp" id="webs-h" aria-label="Webs que hem fet"><span class="w1" aria-hidden="true">Webs que</span><span class="w2" aria-hidden="true">hem</span><span class="w3" aria-hidden="true"><span class="w3t">fet</span><span class="dslot"><i class="drop" id="drop"></i></span></span></h2>
         <ul class="wcards" id="wcards">
           <li class="wc" data-c="0" style="--x:66;--y:4;--xm:22;--ym:17;--w:25;--r:-4deg;--z:4;--f:6.5s"><span class="wc__in"><span class="wc__float"><span class="mini"><span class="mini__bar"><i></i><i></i><i></i></span><img src="img/palou-1.jpg" alt="Web de Casa Palou, portada" loading="lazy"></span></span></span></li>
           <li class="wc" data-c="1" style="--x:5;--y:36;--xm:3;--ym:52;--w:21;--r:3deg;--z:4;--f:5.5s"><span class="wc__in"><span class="wc__float"><span class="mini"><span class="mini__bar"><i></i><i></i><i></i></span><img src="img/of-2.jpg" alt="Web de Les Oficines, les cases" loading="lazy"></span></span></span></li>
@@ -496,6 +499,7 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
           <div class="btns"><a class="btn btn--olive" href="#contacte">Demana la teva proposta</a><a class="btn btn--glass" href="#proces">Com la fem</a></div>
         </div>
       </div>
+      <div class="opener" id="opener" aria-hidden="true"></div>
     </div>
   </section>
   </div>
@@ -822,7 +826,7 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
   const nav = $('#nav');
   // work
   const hero = $('#top'), work0 = $('#webs');
-  const work = $('#webs'), wl = $$('.wt > span'), strip = $('#wcards'), wcs = $$('.wc'), winfo = $('#winfo'), wveil = $('#wveil');
+  const work = $('#webs'), wl = $$('.wt > span'), wt = $('.wt'), w3t = $('.w3t'), drop = $('#drop'), opener = $('#opener'), wstage = $('#webs .stage'), strip = $('#wcards'), wcs = $$('.wc'), winfo = $('#winfo'), wveil = $('#wveil');
   // build
   const build = $('#proces'), day = $('#day'), steps = $$('.step'), fill = $('#stepsFill');
   const wireBoxes = $$('#wire > div'), wire = $('#wire'), site = $('#site'), siteImg = $('#site img'), toast = $('#toast'), url = $('#url');
@@ -842,30 +846,46 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
     hero.style.transform = `scale(${(1 - hc * .06).toFixed(4)})`;
     hero.style.opacity = (1 - hc).toFixed(3);
 
-    // WORK: the panel settles from full screen to its card, title and screenshots settle together,
-    // the screenshots run as a carousel, then the message
+    // WORK: title and screenshots settle together, the screenshots run as a carousel, the message,
+    // then the final dot turns the next section's green, hops, drops and opens it
     const w = progress(work);
-    const tIn = ease(seg(w, 0, .08)), tOut = seg(w, .5, .62);
+    const tIn = ease(seg(w, 0, .08)), tOut = seg(w, .44, .54);
     wl.forEach((l, i) => {
       const dir = i === 1 ? 1 : -1;
       l.style.transform = `translateX(${dir * (1 - tIn) * 70}%)`;
-      l.style.opacity = (tIn * (1 - tOut * .85)).toFixed(3);
+      const o = (tIn * (1 - tOut * .85)).toFixed(3);
+      if (i === 2) { l.style.opacity = tIn.toFixed(3); w3t.style.opacity = o; } else l.style.opacity = o;
     });
     wcs.forEach(c => {
       if (c.dataset.c === undefined) return;
-      const e = ease(seg(w, .03 + c.dataset.c * .025, .13 + c.dataset.c * .025));
+      const e = ease(seg(w, .02 + c.dataset.c * .02, .1 + c.dataset.c * .02));
       c.style.opacity = e.toFixed(3);
       c.style.transform = `translateY(${((1 - e) * 90).toFixed(1)}px) scale(${(.82 + .18 * e).toFixed(3)})`;
     });
     const panelW = strip.offsetWidth;
     const right = Math.max(...wcs.map(c => c.offsetLeft + c.offsetWidth));
-    const sx = -easeIO(seg(w, .2, .97)) * (right - panelW * .35);
+    const sx = -easeIO(seg(w, .18, .74)) * (right - panelW * .35);
     strip.style.transform = `translate3d(${sx.toFixed(1)}px,0,0)`;
-    const inf = ease(seg(w, .52, .66));
+    strip.style.opacity = (1 - seg(w, .7, .76)).toFixed(3);
+    const inf = ease(seg(w, .44, .54)) * (1 - seg(w, .66, .72));
     winfo.style.opacity = inf;
-    winfo.style.transform = `translate(-50%, calc(-50% + ${(1 - inf) * 30}px))`;
+    winfo.style.transform = `translate(-50%, calc(-50% + ${(1 - ease(seg(w, .44, .54))) * 30 - seg(w, .66, .72) * 20}px))`;
     winfo.classList.toggle('on', inf > .5);
     wveil.style.opacity = inf;
+    wt.classList.toggle('front', w > .72);
+    drop.classList.toggle('soft', w > .74);
+    const grow = ease(seg(w, .74, .78));
+    const hop = ease(seg(w, .78, .82)), fallT = seg(w, .82, .885), fall = fallT * fallT;
+    const sr = wstage.getBoundingClientRect(), dr = drop.parentElement.getBoundingClientRect();
+    const cx = dr.left + dr.width / 2 - sr.left, cy = dr.top + dr.height / 2 - sr.top;
+    const landY = sr.height * .9, apex = -Math.min(160, sr.height * .18);
+    const stretch = fallT > 0 && fallT < 1 ? 1 + fallT * .4 : 1;
+    const dy = fallT > 0 ? apex + fall * (landY - cy - apex) : hop * apex;
+    drop.style.transform = `translateY(${dy.toFixed(1)}px) scale(${(1 + grow * .6).toFixed(3)}, ${((1 + grow * .6) * stretch).toFixed(3)})`;
+    const open = ease(seg(w, .87, .99));
+    opener.style.visibility = open > 0 ? 'visible' : 'hidden';
+    const r0 = dr.width * .8, rMax = Math.hypot(Math.max(cx, sr.width - cx), Math.max(landY, sr.height - landY));
+    opener.style.clipPath = `circle(${(r0 + open * (rMax - r0)).toFixed(1)}px at ${cx.toFixed(1)}px ${landY.toFixed(1)}px)`;
 
     // BUILD
     const p = progress(build);
