@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="ca" data-font="b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sojorn · Webs per a cases rurals de Catalunya</title>
+<meta name="description" content="La web de la teva casa rural, feta: reserves directes, registre dels Mossos i taxa turística resolts. Preu tancat, IVA inclòs, en marxa en dues setmanes.">
+<meta name="theme-color" content="#f4f2ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..650,50;1,9..144,400..600,50&family=Familjen+Grotesk:wght@500..700&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2ea; --bg-2:#e9e7dc; --card:#fffefa; --ink:#1b2014; --ink-2:#343b2b; --muted:#666c5c; --line:#d9d7c8;
+  --olive:#6f7d2b; --olive-deep:#4b5620; --olive-dark:#262c12; --olive-abyss:#141809; --olive-mid:#b4bf72; --olive-soft:#e7eacb; --olive-tint:#f0f2df;
+  --display:"Fraunces", Georgia, serif; --text:"Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --d-weight:500; --d-track:-.03em; --d-axes:"SOFT" 50;
+  --wrap:1240px; --gut:clamp(20px,4vw,48px);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --shadow:0 1px 2px rgba(27,32,20,.06), 0 12px 32px -12px rgba(27,32,20,.22);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.08), 0 40px 80px -24px rgba(16,20,8,.5);
+}
+html[data-font="b"]{--display:"Familjen Grotesk", ui-sans-serif, system-ui, sans-serif; --d-weight:600; --d-track:-.04em}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3,.disp{font-family:var(--display);font-weight:var(--d-weight);letter-spacing:var(--d-track);line-height:1.02;font-variation-settings:var(--d-axes)}
+em.it{font-style:italic;color:var(--olive)}
+html[data-font="b"] em.it,html[data-font="c"] em.it{font-style:normal}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:99;background:#fff;padding:8px 12px;border-radius:8px}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px;border-radius:6px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.55em;height:52px;padding:0 24px;border-radius:999px;font-weight:550;font-size:16px;transition:transform .35s var(--ease),background .25s,box-shadow .35s var(--ease),border-color .25s;will-change:transform}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn--dark{background:var(--olive-dark);color:var(--bg);box-shadow:0 10px 24px -10px rgba(27,32,20,.55)}
+.btn--dark:hover{background:var(--olive-deep)}
+.btn--ghost{border:1.5px solid var(--line);background:rgba(255,255,255,.5)}
+.btn--ghost:hover{border-color:var(--ink)}
+.btn--olive{background:var(--olive-mid);color:var(--olive-abyss)}
+.btn--olive:hover{background:#c5cf85}
+.btn--glass{border:1.5px solid rgba(255,255,255,.25);color:#fff}
+.btn--glass:hover{border-color:#fff}
+
+/* nav */
+.nav{position:fixed;inset:14px 0 auto;z-index:50;display:flex;justify-content:center;padding:0 var(--gut);pointer-events:none}
+.nav__bar{pointer-events:auto;display:flex;align-items:center;gap:28px;width:100%;max-width:1120px;height:62px;padding:0 10px 0 20px;border-radius:999px;background:rgba(248,247,241,.8);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(27,32,20,.08);box-shadow:0 8px 30px -14px rgba(27,32,20,.25);transition:transform .5s var(--ease)}
+.nav.is-hidden .nav__bar{transform:translateY(-130%)}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:var(--d-weight);font-size:22px;letter-spacing:-.03em;font-variation-settings:var(--d-axes)}
+.logo svg{width:22px;height:22px;color:var(--olive)}
+.nav__links{display:flex;gap:4px;margin-left:auto}
+.nav__links a{padding:8px 14px;border-radius:999px;font-size:15px;color:var(--ink-2);transition:background .25s}
+.nav__links a:hover{background:rgba(27,32,20,.06)}
+.nav .btn{height:44px;padding:0 20px;font-size:15px}
+
+/* hero */
+.hero{position:sticky;top:var(--hero-top,0px);z-index:0;padding:190px 0 120px;text-align:center;transform-origin:50% 0;will-change:transform,opacity}
+.herostack{position:relative}
+.hero h1{font-size:clamp(44px,7.4vw,104px);margin:0 auto}
+@media (min-width:700px){.hero h1 .l{white-space:nowrap}}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.1em}
+.hero h1 .l > span{display:inline-block;transform:translateY(105%);animation:rise 1s var(--ease) forwards}
+.hero h1 .l:nth-child(2) > span{animation-delay:.12s}
+@keyframes rise{to{transform:none}}
+.mark{position:relative;white-space:nowrap;z-index:0}
+.mark::before{content:"";position:absolute;left:-.08em;right:-.1em;bottom:.06em;height:.56em;background:var(--olive-mid);border-radius:.12em;z-index:-1;transform:scaleX(0);transform-origin:left;animation:draw .8s .75s var(--ease) forwards}
+@keyframes draw{to{transform:scaleX(1)}}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-40deg)}to{opacity:1;transform:none}}
+.hero__lead{max-width:560px;margin:30px auto 0;font-size:19px;color:var(--ink-2);opacity:0;animation:fade .9s .45s var(--ease) forwards}
+.hero__ctas{display:flex;justify-content:center;gap:12px;margin-top:34px;opacity:0;animation:fade .9s .6s var(--ease) forwards}
+.hero__trust{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 28px;margin-top:30px;font-size:14px;color:var(--muted);opacity:0;animation:fade .9s .75s var(--ease) forwards}
+.hero__trust span{display:flex;align-items:center;gap:8px}
+.hero__trust span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--olive)}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+/* WORK — webs que hem fet (pinned) */
+.work{position:relative;z-index:2;height:340vh}
+.work__panel{box-shadow:0 -30px 80px -30px rgba(20,24,9,.5)}
+.work .stage{padding:0}
+.work__panel{--k:1;position:absolute;top:calc(var(--k) * 14px);bottom:calc(var(--k) * 14px);left:calc(var(--k) * max(var(--gut), (100% - 1500px) / 2));right:calc(var(--k) * max(var(--gut), (100% - 1500px) / 2));border-radius:calc(var(--k) * 36px);overflow:hidden;isolation:isolate;background:var(--olive-dark);container-type:inline-size;box-shadow:0 -30px 70px -40px rgba(20,24,9,.6)}
+.work__panel::before,.work__panel::after{content:"";position:absolute;z-index:-1;aspect-ratio:1;border-radius:50%;pointer-events:none;opacity:var(--k)}
+.work__bg{position:absolute;inset:0;z-index:-2;background:radial-gradient(90% 80% at 15% 0%,#3d4719 0%,var(--olive-dark) 45%,var(--olive-abyss) 100%);opacity:var(--k);pointer-events:none}
+.work__panel::before{left:-16%;top:-34%;width:70%;background:radial-gradient(circle,rgba(111,125,43,.55),rgba(111,125,43,.15) 40%,transparent 68%);animation:drift 19s ease-in-out infinite alternate}
+.work__panel::after{right:-14%;bottom:-40%;width:60%;background:radial-gradient(circle,rgba(180,191,114,.3),rgba(180,191,114,.08) 40%,transparent 68%);animation:drift 23s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(8%,10%)}}
+.wt{position:absolute;inset:0;z-index:2;pointer-events:none;font-size:13cqw;color:#f4f2ea;line-height:.92}
+.wt > span{position:absolute;white-space:nowrap;will-change:transform,opacity}
+.wt .w1{left:5%;top:9%}
+.wt .w2{left:40%;top:37%;color:transparent;-webkit-text-stroke:max(1.5px,.14cqw) var(--olive-mid);font-style:italic}
+html[data-font="b"] .wt .w2,html[data-font="c"] .wt .w2{font-style:normal}
+.wt .w3{left:22%;top:65%}
+.wt .w3 i{font-style:normal;color:var(--olive-mid)}
+.wcards{position:absolute;inset:0;z-index:3;list-style:none;will-change:transform}
+.wc{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--w) * 1cqw * var(--wm,1));z-index:var(--z,3);will-change:transform,opacity}
+.wc__in{display:block;transform:rotate(var(--r,0deg));transition:transform .5s var(--ease)}
+.wc__in:hover{transform:rotate(0deg) scale(1.04)}
+.wc__float{display:block;animation:float var(--f,6s) ease-in-out infinite}
+.mini{border-radius:max(8px,.9cqw);overflow:hidden;background:#0d100a;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.mini__bar{display:flex;gap:4px;align-items:center;height:max(14px,1.5cqw);padding:0 max(7px,.8cqw);background:#1f2418}
+.mini__bar i{width:max(5px,.45cqw);height:max(5px,.45cqw);border-radius:50%;background:#59604a}
+.mini img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.phone{border-radius:max(16px,2.2cqw);padding:max(4px,.45cqw);background:#0b0d08;box-shadow:0 30px 60px -20px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.1)}
+.phone img{width:100%;aspect-ratio:9/19;object-fit:cover;object-position:top;border-radius:max(12px,1.8cqw)}
+.winfo{position:absolute;left:50%;top:50%;z-index:5;width:min(92%,700px);transform:translate(-50%,-50%);text-align:center;color:#f4f2ea;opacity:0;pointer-events:none}
+.winfo.on{pointer-events:auto}
+.winfo h2{font-size:clamp(34px,4.4vw,62px);text-shadow:0 6px 40px rgba(0,0,0,.6)}
+.winfo h2 em{font-style:italic;color:var(--olive-mid)}
+html[data-font="b"] .winfo h2 em,html[data-font="c"] .winfo h2 em{font-style:normal}
+.winfo p{margin:18px auto 0;max-width:520px;font-size:18px;color:rgba(244,242,234,.8);text-shadow:0 4px 30px rgba(0,0,0,.7)}
+.winfo .btns{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:28px}
+.winfo .btn--glass{background:rgba(20,24,9,.7);backdrop-filter:blur(6px)}
+.winfo__veil{position:absolute;inset:0;z-index:4;background:radial-gradient(55% 50% at 50% 50%,rgba(20,24,9,.9),rgba(20,24,9,.35) 70%,rgba(20,24,9,0) 90%);opacity:0;pointer-events:none}
+
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center}
+
+/* BUILD */
+.build{position:relative;height:440vh;background:var(--olive-soft)}
+.build::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0,var(--olive-soft) 260px);pointer-events:none}
+
+.build__wrap{position:relative;width:100%;max-width:min(1440px,calc(340px + 56px + (100svh - 250px) * 1.9 + 2 * var(--gut)))}
+.build__title{font-size:clamp(34px,4.5vw,70px);white-space:nowrap;margin-bottom:clamp(22px,4vh,44px)}
+.build__grid{position:relative;display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:clamp(28px,3.5vw,56px);align-items:center;width:100%}
+.build .browser{width:100%;justify-self:start}
+.build .browser__view{aspect-ratio:1.9}
+.counter{display:flex;align-items:baseline;gap:8px;font-family:var(--display);font-weight:var(--d-weight);letter-spacing:-.04em;line-height:.9;margin-bottom:20px;font-variation-settings:var(--d-axes);color:var(--olive-deep)}
+.counter small{font-size:24px;letter-spacing:-.02em;color:var(--ink-2)}
+.counter span{font-size:clamp(68px,7vw,112px);font-variant-numeric:tabular-nums;min-width:1.25em}
+.steps{position:relative;list-style:none;padding-left:34px}
+.steps::before,.steps__fill{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:rgba(27,32,20,.15);border-radius:2px}
+.steps__fill{background:var(--olive-deep);transform-origin:top;transform:scaleY(var(--p,0))}
+.step{position:relative;padding:0 0 30px;opacity:.38;transition:opacity .5s var(--ease)}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:-31px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--olive-soft);border:2px solid rgba(27,32,20,.3);transition:.4s var(--ease)}
+.step.on{opacity:1}
+.step.on::before{background:var(--olive-deep);border-color:var(--olive-deep);box-shadow:0 0 0 5px rgba(75,86,32,.16)}
+.step small{display:block;font-size:13.5px;font-weight:600;letter-spacing:.08em;color:var(--olive-deep);margin-bottom:4px}
+.step h3{font-size:clamp(22px,2vw,29px);margin-bottom:8px}
+.step p{font-size:17px;color:var(--ink-2);max-width:360px;display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.step p > span{overflow:hidden}
+.step.on p{grid-template-rows:1fr}
+.browser{border-radius:16px;overflow:hidden;position:relative;background:#fbfaf4;box-shadow:0 2px 4px rgba(0,0,0,.08),0 50px 90px -30px rgba(40,46,10,.45);border:1px solid rgba(27,32,20,.18)}
+.browser__bar{display:flex;align-items:center;gap:7px;height:40px;padding:0 16px;background:#f1efe5;border-bottom:1px solid rgba(27,32,20,.1)}
+.browser__bar i{width:11px;height:11px;border-radius:50%}
+.browser__bar i:nth-child(1){background:#e56a5a}.browser__bar i:nth-child(2){background:#e8b23e}.browser__bar i:nth-child(3){background:#5fb377}
+.browser__url{margin:0 auto;font-size:12.5px;color:var(--muted);background:#fff;border-radius:8px;padding:5px 14px;min-width:min(320px,50%);text-align:center}
+.browser__view{position:relative;aspect-ratio:16/10;overflow:hidden}
+.wire{position:absolute;inset:0;padding:4%;display:grid;grid-template-rows:9% 1fr 22%;gap:3.5%;transition:opacity .5s}
+.wire > div{border:2px dashed rgba(27,32,20,.28);border-radius:10px;display:grid;place-items:center;font:600 12px/1 var(--text);letter-spacing:.12em;color:rgba(27,32,20,.45);opacity:0;transform:scale(.96);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.wire > div.in{opacity:1;transform:none}
+.wire__row{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:4%;border:0!important;place-items:stretch!important}
+.wire__row span{border:2px dashed rgba(27,32,20,.28);border-radius:10px;display:grid;place-items:center}
+.site{position:absolute;inset:0;opacity:0;overflow:hidden}
+.site img{width:100%;height:auto;will-change:transform}
+.toast{position:absolute;left:50%;bottom:7%;z-index:4;transform:translate(-50%,30px);opacity:0;display:flex;align-items:center;gap:12px;background:#fffefa;border-radius:16px;padding:12px 20px 12px 12px;box-shadow:var(--shadow-lg);font-size:14px;line-height:1.3;white-space:nowrap;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.toast.in{opacity:1;transform:translate(-50%,0)}
+.toast b{display:block;font-weight:600}.toast small{color:var(--muted)}
+.ico{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--bg-2);color:var(--ink)}
+.ico svg{width:19px;height:19px}
+.ico--ok{background:var(--olive-soft);color:var(--olive-deep)}
+.ico--dark{background:var(--olive-deep);color:#fff}
+
+/* HOW — abans / després */
+.how{position:relative;height:420vh;background:var(--bg)}
+.how .stage{display:block}
+.how__head{position:absolute;top:max(92px,11vh);left:0;right:0;text-align:center;z-index:5}
+.how__head h2{font-size:clamp(40px,5.2vw,72px)}
+.how__head h2 em{font-style:italic;color:var(--olive)}
+html[data-font="b"] .how__head h2 em,html[data-font="c"] .how__head h2 em{font-style:normal}
+.glow{position:absolute;left:50%;top:60%;width:min(1180px,120vw);aspect-ratio:1.6;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(180,191,114,.28),rgba(180,191,114,.1) 50%,transparent);pointer-events:none}
+.glow::before,.glow::after{content:"";position:absolute;left:50%;top:52%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(111,125,43,.35);transform:translate(-50%,-50%);-webkit-mask-image:linear-gradient(transparent,#000 34%,#000 66%,transparent);mask-image:linear-gradient(transparent,#000 34%,#000 66%,transparent)}
+.glow::before{width:58%}.glow::after{width:80%;border-color:rgba(111,125,43,.2)}
+.mon{position:absolute;left:50%;top:calc(max(92px,11vh) + clamp(70px,8vw,110px));width:min(50vw,720px,calc((100svh - max(92px,11vh) - clamp(70px,8vw,110px) - 40px) * 1.12));transform:translateX(-50%);z-index:2}
+.mon__screen{position:relative;border-radius:18px;padding:11px;background:linear-gradient(#ecebe7,#d2d1cb);box-shadow:0 30px 60px -30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.6)}
+.mon__view{position:relative;aspect-ratio:16/10;border-radius:7px;overflow:hidden;background:#fff;container-type:inline-size}
+.mon__chin{height:40px;background:linear-gradient(#dcdbd6,#c6c5bf);border-radius:0 0 18px 18px;margin-top:-6px;position:relative;z-index:-1}
+.mon__neck{width:17%;height:60px;margin:0 auto;background:linear-gradient(90deg,#b9b8b2,#e4e3de 50%,#b9b8b2);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+.mon__foot{width:30%;height:10px;margin:0 auto;border-radius:4px 4px 10px 10px;background:linear-gradient(#d9d8d2,#a8a7a1)}
+.mon::after{content:"";position:absolute;left:50%;bottom:-8px;width:44%;height:16px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(27,32,20,.25),transparent);filter:blur(3px);z-index:-1}
+.state{position:absolute;left:50%;top:calc(50% + 3px);transform:translate(-50%,-50%);z-index:6;display:inline-flex;align-items:center;gap:8px;padding:7px 16px 7px 12px;border-radius:999px;font:600 14px/1 var(--text);letter-spacing:.01em;white-space:nowrap;background:var(--ink);color:#fff;box-shadow:0 8px 20px -8px rgba(0,0,0,.55);transition:background .4s,color .4s}
+.state::before{content:"";width:8px;height:8px;border-radius:50%;background:#e56a5a;transition:background .4s}
+.state.is-after{background:var(--olive-deep);color:#fff}
+.state.is-after::before{background:var(--olive-mid)}
+.scan{position:absolute;top:0;bottom:0;z-index:5;width:18cqw;margin-left:-9cqw;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7) 50%,transparent);pointer-events:none;opacity:0;mix-blend-mode:screen}
+.scan::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 14px 2px rgba(255,255,255,.9)}
+
+/* the two sketch pages, drawn at 1200 x 750 and scaled to the screen */
+.mock{position:absolute;left:0;top:0;width:1200px;height:750px;transform-origin:0 0;transform:scale(calc(100cqw / 1200px));overflow:hidden}
+@supports not (width:1cqw){.mock{transform:scale(var(--ms,.5))}}
+/* BEFORE: a typical rural-house website of ten years ago (template, slider, cookie bar) */
+.old{background:#f1f1f1;font-family:Arial,Helvetica,sans-serif;color:#666}
+.old__bar{height:34px;background:#3e4a51;color:#c9d1d5;font-size:13px;display:flex;align-items:center;justify-content:space-between;padding:0 150px}
+.old__bar span:last-child{letter-spacing:.08em}
+.old__head{height:96px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 150px;border-bottom:3px solid #c9772f}
+.old__logo b{display:block;font:italic 34px/1 Georgia,"Times New Roman",serif;color:#6b4a2b}
+.old__logo small{display:block;margin-top:5px;font-size:12px;letter-spacing:.06em;color:#999}
+.old__menu{display:flex;gap:0;font-size:13px;font-weight:bold;color:#555}
+.old__menu span{padding:0 13px;border-left:1px solid #ddd}
+.old__menu span:first-child{border-left:0;color:#c9772f}
+.old__slide{position:relative;height:330px;background-size:cover;background-position:center 40%}
+.old__slide::before,.old__slide::after{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;font:30px/42px Arial;text-align:center}
+.old__slide::before{content:"‹";left:18px}.old__slide::after{content:"›";right:18px}
+.old__cap{position:absolute;left:150px;bottom:40px;padding:14px 22px;background:rgba(0,0,0,.55);color:#fff}
+.old__cap b{display:block;font:normal 27px/1.2 Georgia,serif}
+.old__cap span{font-size:15px}
+.old__dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px}
+.old__dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.5)}
+.old__dots i:first-child{background:#fff}
+.old__row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:22px 150px 0}
+.old__box{background:#fff;border:1px solid #e1e1e1;padding:10px 10px 14px;font-size:13px;line-height:1.45}
+.old__box i{display:block;height:92px;background-size:cover;background-position:center;margin-bottom:10px}
+.old__box b{display:block;color:#c9772f;font-size:15px;letter-spacing:.03em;margin-bottom:4px}
+.old__box u{display:inline-block;margin-top:8px;padding:5px 10px;background:#c9772f;color:#fff;text-decoration:none;font-size:12px;font-weight:bold}
+.old__cookie{position:absolute;left:0;right:0;bottom:0;height:46px;display:flex;align-items:center;justify-content:center;gap:16px;background:rgba(20,20,20,.88);color:#ddd;font-size:13px}
+.old__cookie b{padding:6px 14px;background:#5a9e3a;color:#fff;font-size:12px}
+.old__cookie u{color:#9cc}
+.ph-hero{background-image:url(img/mock-hero.jpg)}.ph1{background-image:url(img/old-1.jpg)}.ph2{background-image:url(img/old-2.jpg)}.ph3{background-image:url(img/old-3.jpg)}
+/* AFTER: a modern one */
+.new{background:#11140c;color:#f4f2ea;font-family:"Instrument Sans",sans-serif;clip-path:inset(0 100% 0 0)}
+.new__img{position:absolute;inset:0;background-size:cover;background-position:center 60%}
+.new__img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,15,8,.85) 0%,rgba(12,15,8,.45) 50%,rgba(12,15,8,.1)),linear-gradient(0deg,rgba(12,15,8,.6),transparent 40%)}
+.new__nav{position:absolute;left:56px;right:56px;top:34px;display:flex;align-items:center;gap:34px;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.new__nav b{font:500 28px/1 "Fraunces",serif;letter-spacing:-.02em;text-transform:none;margin-right:auto}
+.new__nav b i{color:#c8d184}
+.new__nav span:last-child{padding:12px 24px;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;font-weight:600}
+.new__hero{position:absolute;left:56px;top:170px;max-width:700px}
+.new__hero small{display:block;font-size:14px;letter-spacing:.18em;opacity:.8;margin-bottom:22px}
+.new__hero h4{font:400 78px/1.02 "Fraunces",serif;letter-spacing:-.03em}
+.new__hero h4 i{color:#c8d184}
+.new__hero p{margin-top:22px;font-size:20px;opacity:.85;max-width:430px}
+.new__book{position:absolute;left:56px;bottom:56px;display:flex;align-items:center;gap:0;border-radius:999px;background:rgba(14,17,9,.82);border:1px solid rgba(255,255,255,.15);padding:8px 8px 8px 0;backdrop-filter:blur(8px)}
+.new__book div{padding:6px 30px;border-right:1px solid rgba(255,255,255,.14);font-size:12px;letter-spacing:.14em;opacity:.9}
+.new__book div b{display:block;margin-top:6px;font:400 18px "Fraunces",serif;letter-spacing:0}
+.new__book span{margin-left:10px;padding:18px 30px;border-radius:999px;background:#f4f2ea;color:#11140c;font-size:14px;letter-spacing:.14em;font-weight:600}
+.new__chip{position:absolute;right:56px;bottom:62px;display:flex;align-items:center;gap:12px;padding:14px 20px 14px 14px;border-radius:18px;background:#fffefa;color:#1b2014;font-size:15px;box-shadow:0 20px 40px -14px rgba(0,0,0,.6)}
+.new__chip i{width:40px;height:40px;border-radius:12px;background:#e7eacb;display:grid;place-items:center;color:#4b5620;font-style:normal;font-weight:700;font-size:20px}
+.new__chip b{display:block}
+
+/* service cards around the screen */
+.svc{position:absolute;z-index:4;width:min(250px,19vw);padding:16px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);border:1px solid rgba(27,32,20,.06);font-size:13.5px;line-height:1.35;opacity:0;transform:translateY(26px) scale(.92);filter:blur(6px);transition:opacity .7s var(--ease),transform .9s var(--ease),filter .7s var(--ease)}
+.svc.in{opacity:1;transform:none;filter:none}
+.svc__float{animation:float 6s ease-in-out infinite}
+.svc--tint{background:linear-gradient(160deg,#f7f8ee,var(--olive-soft))}
+.svc__top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.svc__top b{display:block;font-weight:600;font-size:14px}
+.svc__top small{color:var(--muted);font-size:12px}
+.svc .ico{width:34px;height:34px;border-radius:10px}
+.big{font-family:var(--display);font-weight:var(--d-weight);font-size:34px;letter-spacing:-.03em;line-height:1;font-variation-settings:var(--d-axes)}
+.big small{font-family:var(--text);font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 10px;border-radius:999px;background:var(--olive-soft);color:var(--olive-deep);font-size:12px;font-weight:600}
+.rowx{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid var(--bg-2);font-size:13px}
+.rowx:first-of-type{border-top:0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--olive);display:inline-block;margin-right:6px}
+.bar{height:6px;border-radius:6px;background:var(--bg-2);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--olive-mid),var(--olive));border-radius:6px}
+.mail{padding:10px;border-radius:10px;background:var(--bg);font-size:12.5px;color:var(--ink-2)}
+.who{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;background:var(--olive-dark);color:var(--bg);font-size:14px;font-weight:500;box-shadow:var(--shadow);white-space:nowrap;opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .8s var(--ease)}
+.who.in{opacity:1;transform:none}
+.who .av{width:30px;height:30px;border-radius:50%;background:var(--olive-mid);display:grid;place-items:center;color:var(--olive-abyss);font-family:var(--display);font-weight:600}
+.s1{right:calc(50% + min(25vw,360px) - 30px);top:30%}
+.s2{right:calc(50% + min(25vw,360px) + 10px);top:52%}
+.s3{right:calc(50% + min(25vw,360px) - 60px);top:76%}
+.s4{left:calc(50% + min(25vw,360px) - 30px);top:28%}
+.s5{left:calc(50% + min(25vw,360px) + 10px);top:52%}
+.s6{left:calc(50% + min(25vw,360px) - 60px);top:76%}
+.who{left:50%;bottom:5vh;margin-left:-150px}
+
+/* PRICES */
+.sec{padding:140px 0}
+.sec-head{max-width:760px}
+.sec-head--c{margin:0 auto;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--olive-deep);margin-bottom:20px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--olive)}
+.h2{font-size:clamp(40px,5.6vw,76px)}
+.h2 em{font-style:italic;color:var(--olive)}
+html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
+.sec-head p{margin-top:22px;font-size:19px;color:var(--ink-2);max-width:560px}
+.sec-head--c p{margin-left:auto;margin-right:auto}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;padding:34px 30px 30px;border-radius:28px;background:var(--card);border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s var(--ease),opacity 1s var(--ease)}
+.plan:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.plan__name{font-size:28px}
+.plan__for{font-size:14.5px;color:var(--muted);margin-top:6px;min-height:2.6em}
+.plan__price{display:flex;align-items:baseline;gap:8px;margin-top:22px}
+.plan__price strong{font-family:var(--display);font-weight:var(--d-weight);font-size:64px;letter-spacing:-.04em;line-height:1;font-variation-settings:var(--d-axes)}
+.plan__terms{font-size:14px;color:var(--muted);margin-top:6px}
+.plan__fee{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding:14px 16px;border-radius:14px;background:var(--bg);font-size:14.5px}
+.plan__fee b{font-family:var(--display);font-weight:var(--d-weight);font-size:24px;letter-spacing:-.03em;font-variation-settings:var(--d-axes)}
+.plan ul{list-style:none;margin:24px 0 28px;display:grid;gap:11px;font-size:15px}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li svg{flex:none;width:20px;height:20px;margin-top:1px;color:var(--olive)}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan--hot{background:var(--olive-dark);color:#f3f1e8;border-color:var(--olive-dark);transform:translateY(-14px);box-shadow:var(--shadow-lg)}
+.plan--hot.reveal{transform:translateY(14px)}
+.plan--hot.reveal.in,.plan--hot{transform:translateY(-14px)}
+.plan--hot:hover{transform:translateY(-18px)}
+.plan--hot .plan__for,.plan--hot .plan__terms{color:#bfc4ab}
+.plan--hot .plan__fee{background:rgba(255,255,255,.07)}
+.plan--hot li svg{color:var(--olive-mid)}
+.badge{position:absolute;top:-22px;right:22px;width:86px;height:86px;border-radius:50%;background:var(--olive-mid);color:var(--olive-abyss);display:grid;place-items:center;text-align:center;font:600 13px/1.1 var(--text);transform:rotate(10deg);box-shadow:var(--shadow)}
+.prices__note{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;margin-top:44px;font-size:15px;color:var(--ink-2)}
+.prices__note span{display:flex;align-items:center;gap:8px}
+.prices__note svg{width:18px;height:18px;color:var(--olive)}
+.prices__extra{margin:28px auto 0;max-width:760px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;border-radius:20px;border:1.5px dashed var(--olive-mid);background:var(--olive-tint)}
+.prices__extra b{font-family:var(--display);font-weight:var(--d-weight);font-size:26px;letter-spacing:-.03em;font-variation-settings:var(--d-axes)}
+
+/* FAQ */
+.faq__grid{display:grid;grid-template-columns:4fr 7fr;gap:clamp(32px,6vw,100px);align-items:start}
+.faq__side{position:sticky;top:120px}
+.faq__side p{margin-top:18px;font-size:19px;color:var(--ink-2)}
+.faq__ask{display:grid;gap:6px;justify-items:start;margin-top:34px;padding:22px 24px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(27,32,20,.07),0 20px 40px -30px rgba(27,32,20,.4);font-size:15.5px;color:var(--muted)}
+.faq__ask b{font-size:17px;color:var(--ink)}
+.faq__ask .btn{margin-top:12px;height:46px}
+.faq__list{position:relative;isolation:isolate;display:grid;gap:10px}
+.faq__list::before{content:"";position:absolute;inset:-8% -8%;z-index:-1;pointer-events:none;background:radial-gradient(30% 22% at 72% 14%,rgba(180,191,114,.6),transparent 100%),radial-gradient(28% 24% at 18% 58%,rgba(111,125,43,.3),transparent 100%),radial-gradient(34% 24% at 80% 88%,rgba(222,206,150,.55),transparent 100%);filter:blur(24px)}
+.qa{border-radius:clamp(18px,2vw,24px);background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.36));-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 18px 34px -26px rgba(40,46,10,.45);transition:box-shadow .3s}
+.qa:hover{box-shadow:inset 0 0 0 1px #fff,0 22px 40px -24px rgba(40,46,10,.55)}
+.qa h3{font:inherit;letter-spacing:0}
+.qa__q{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;padding:clamp(16px,1.8vw,21px) clamp(18px,2vw,24px);text-align:left;font:600 clamp(17px,1.5vw,20px)/1.3 var(--text);color:var(--ink);transition:color .25s}
+.qa__q:hover{color:var(--olive-deep)}
+.qa__ico{position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:rgba(27,32,20,.06);transition:background .3s,transform .5s var(--ease)}
+.qa__ico::before,.qa__ico::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;border-radius:2px;background:var(--ink);transition:transform .5s var(--ease),background .3s}
+.qa__ico::after{transform:rotate(90deg)}
+.qa__q[aria-expanded="true"] .qa__ico{background:var(--olive-deep);transform:rotate(180deg)}
+.qa__q[aria-expanded="true"] .qa__ico::before,.qa__q[aria-expanded="true"] .qa__ico::after{background:#fff}
+.qa__q[aria-expanded="true"] .qa__ico::after{transform:rotate(0)}
+.qa__a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.qa__a > div{overflow:hidden}
+.qa__a p{padding:0 clamp(18px,2vw,24px) clamp(18px,2vw,22px);font-size:clamp(16px,1.3vw,17.5px);line-height:1.65;color:var(--ink-2);max-width:640px;opacity:0;transform:translateY(-6px);transition:opacity .4s,transform .5s var(--ease)}
+.qa.open .qa__a{grid-template-rows:1fr}
+.qa.open .qa__a p{opacity:1;transform:none;transition-delay:.08s}
+
+/* CONTACT */
+.endstack{position:relative}
+.faq{position:sticky;top:var(--faq-top,0px);z-index:0;transform-origin:50% 100%;will-change:transform}
+.contact{position:relative;z-index:2;padding:0 var(--gut) 0;margin-top:6vh}
+.contact__panel{box-shadow:0 -30px 80px -30px rgba(20,24,9,.5)}
+.contact__panel{position:relative;overflow:hidden;max-width:1500px;margin:0 auto;border-radius:36px;background:radial-gradient(110% 120% at 0% 0%,#3d4719 0%,var(--olive-dark) 45%,var(--olive-abyss) 100%);color:#f4f2ea;padding:clamp(48px,7vw,100px) clamp(24px,6vw,90px);display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,5vw,80px);align-items:center}
+.contact__text h2{font-size:clamp(44px,5.6vw,84px);color:#fff}
+.contact__text h2 span{color:var(--olive-mid)}
+.contact__text > p{margin-top:22px;font-size:19px;line-height:1.5;color:#d6d9c8;max-width:440px}
+.contact__steps{list-style:none;display:grid;gap:12px;margin-top:34px}
+.contact__steps li{display:flex;align-items:center;gap:14px;font-size:16px;color:#eceee2}
+.contact__steps b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(180,191,114,.18);color:var(--olive-mid);font-size:14px}
+.contact__direct{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:38px;padding-top:26px;border-top:1px solid rgba(255,255,255,.12)}
+.contact__direct a{display:grid;font-size:16px;color:#fff}
+.contact__direct small{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#a9ae96;margin-bottom:2px}
+.contact__direct a:hover{color:var(--olive-mid)}
+.close__stack{position:absolute;right:-60px;bottom:-60px;width:min(420px,40vw);opacity:.06;pointer-events:none}
+.form{position:relative;z-index:1;display:grid;gap:16px;padding:clamp(22px,3vw,36px);border-radius:26px;background:var(--card);color:var(--ink);box-shadow:var(--shadow-lg)}
+.form__row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:7px;min-width:0}
+.field > span,.chips legend{font-size:14px;font-weight:600;color:var(--ink-2)}
+.field i,.chips i{font-style:normal;font-weight:400;color:var(--muted)}
+.field input,.field textarea{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--ink);padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;transition:border-color .2s,box-shadow .2s;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 4px rgba(111,125,43,.15)}
+.field.bad input{border-color:#c0533f}
+.chips{border:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips legend{margin-bottom:8px;padding:0}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);font-size:14.5px;transition:background .25s,border-color .25s,color .25s}
+.chips label:hover span{border-color:var(--olive)}
+.chips input:checked + span{background:var(--olive-dark);border-color:var(--olive-dark);color:#fff}
+.chips input:focus-visible + span{outline:2px solid var(--olive);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2)}
+.check input{margin-top:3px;width:17px;height:17px;accent-color:var(--olive-deep)}
+.check a{text-decoration:underline}
+.check.bad{color:#b0412e}
+.form__send{justify-content:center;width:100%;height:56px;font-size:16.5px;background:var(--olive-dark);color:#fff}
+.form__send:hover{background:var(--olive-deep)}
+.form__msg{font-size:14.5px;color:var(--olive-deep);min-height:1px}
+.form__msg:empty{display:none}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;max-width:1500px;margin:0 auto;padding:34px clamp(24px,6vw,90px) 30px;font-size:14px;color:var(--muted)}
+.foot .logo{font-size:19px;color:var(--ink)}
+.foot nav{display:flex;gap:22px}
+.foot a:hover{color:var(--ink)}
+
+
+/* responsive */
+@media (max-width:1180px){
+  .s1,.s4{display:none}
+  .s2{right:auto;left:2%;top:60%}.s5{left:auto;right:2%;top:60%}
+  .s3{right:auto;left:5%;top:80%}.s6{left:auto;right:5%;top:80%}
+  .mon{width:min(68vw,640px,calc((100svh - 260px) * 1.12))}
+  .svc{width:230px}
+}
+@media (max-width:900px){
+  .nav__links{display:none}
+  .nav__bar{gap:12px;padding-left:16px}
+  .nav .btn{margin-left:auto}
+  .hero{padding-top:130px}
+  .work{height:310vh}
+  .work__panel{border-radius:calc(var(--k) * 24px)}
+  .wt{font-size:17cqw}
+  .wt .w1{left:5%;top:8%}.wt .w2{left:28%;top:40%}.wt .w3{left:8%;top:74%}
+  .wc{--wm:1.9;left:calc(var(--xm,var(--x)) * 1%);top:calc(var(--ym,var(--y)) * 1%)}
+  .build{height:400vh}
+  .build__grid{grid-template-columns:1fr;gap:22px;align-content:center}
+  .build__title{font-size:30px;white-space:normal;margin-bottom:14px}
+  .counter{margin-bottom:12px}.counter span{font-size:56px}
+  .step{padding-bottom:12px}.step h3{font-size:20px}
+  .step:not(.on){display:none}
+  .steps{padding-left:28px}
+  .steps::before,.steps__fill{display:none}
+  .step::before{left:-27px}
+  .toast{font-size:12px;padding:9px 14px 9px 9px}
+  .how{height:380vh}
+  .mon{width:92vw;top:calc(max(92px,11vh) + 70px)}
+  .mon__neck{height:34px}
+  .svc{width:min(300px,86vw);left:50%!important;right:auto!important;top:auto!important;bottom:19vh;margin-left:calc(min(300px,86vw) / -2)}
+  .who{bottom:5vh}
+  .plans{grid-template-columns:1fr;max-width:480px;margin-left:auto;margin-right:auto}
+  .plan--hot,.plan--hot.reveal.in{transform:none}.plan--hot:hover{transform:translateY(-4px)}
+  .prices__extra{flex-direction:column;text-align:center}
+  .faq__grid{grid-template-columns:1fr}
+  .faq__side{position:static}
+  .contact__panel{grid-template-columns:1fr;border-radius:24px}
+  .form__row{grid-template-columns:1fr}
+  .sec{padding:100px 0}
+}
+@media (max-width:560px){
+  .hero__ctas{flex-direction:column;align-items:stretch;padding:0 12px}
+  .hero__ctas .btn{justify-content:center}
+  .nav .btn{padding:0 16px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Salta al contingut</a>
+
+<header class="nav" id="nav">
+  <div class="nav__bar">
+    <a class="logo" href="#top" aria-label="Sojorn, inici">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="2.5" width="20" height="5.5" rx="2.75"/><rect x="2" y="9.25" width="14" height="5.5" rx="2.75"/><rect x="2" y="16" width="8" height="5.5" rx="2.75"/></svg>sojorn
+    </a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#webs">Webs</a>
+      <a href="#proces">Procés</a>
+      <a href="#com-treballem">Com treballem</a>
+      <a href="#preus">Preus</a>
+      <a href="#preguntes">Preguntes</a>
+    </nav>
+    <a class="btn btn--dark" href="#contacte">Demana la proposta</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <div class="herostack">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <h1><span class="l"><span>La web de la teva</span></span><span class="l"><span>casa rural, <span class="mark">feta</span>.</span></span></h1>
+      <p class="hero__lead">Reserves directes, el registre dels Mossos i la taxa turística, resolts des del primer dia. Tu t'ocupes dels hostes.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--dark" href="#contacte">Demana la teva proposta</a>
+        <a class="btn btn--ghost" href="#webs">Veure webs fetes</a>
+      </div>
+      <div class="hero__trust"><span>Preu tancat, IVA inclòs</span><span>En marxa en dues setmanes</span><span>Una sola persona de referència</span></div>
+    </div>
+  </section>
+
+  <!-- WORK: webs que hem fet -->
+  <section class="work" id="webs" aria-labelledby="webs-h">
+    <div class="stage">
+      <div class="work__panel" id="wpanel">
+        <div class="work__bg" aria-hidden="true"></div>
+        <h2 class="wt disp" id="webs-h" aria-label="Webs que hem fet"><span class="w1" aria-hidden="true">Webs que</span><span class="w2" aria-hidden="true">hem</span><span class="w3" aria-hidden="true">fet<i>.</i></span></h2>
+        <ul class="wcards" id="wcards">
+          <li class="wc" data-c="0" style="--x:66;--y:4;--xm:22;--ym:17;--w:25;--r:-4deg;--z:4;--f:6.5s"><span class="wc__in"><span class="wc__float"><span class="mini"><span class="mini__bar"><i></i><i></i><i></i></span><img src="img/palou-1.jpg" alt="Web de Casa Palou, portada" loading="lazy"></span></span></span></li>
+          <li class="wc" data-c="1" style="--x:5;--y:36;--xm:3;--ym:52;--w:21;--r:3deg;--z:4;--f:5.5s"><span class="wc__in"><span class="wc__float"><span class="mini"><span class="mini__bar"><i></i><i></i><i></i></span><img src="img/of-2.jpg" alt="Web de Les Oficines, les cases" loading="lazy"></span></span></span></li>
+          <li class="wc" data-c="2" style="--x:71;--y:37;--xm:70;--ym:49;--w:8.5;--r:5deg;--z:4;--f:7s"><span class="wc__in"><span class="wc__float"><span class="phone"><img src="img/fangar-m.jpg" alt="Web de Lo Fangar al mòbil" loading="lazy"></span></span></span></li>
+          <li class="wc" data-c="3" style="--x:8;--y:62;--xm:72;--ym:77;--w:8.5;--r:-5deg;--z:4;--f:7.5s"><span class="wc__in"><span class="wc__float"><span class="phone"><img src="img/palou-m.jpg" alt="Web de Casa Palou al mòbil" loading="lazy"></span></span></span></li>
+          <li class="wc" data-c="4" style="--x:52;--y:64;--xm:4;--ym:85;--w:24;--r:-3deg;--z:4;--f:6s"><span class="wc__in"><span class="wc__float"><span class="mini"><span class="mini__bar"><i></i><i></i><i></i></span><img src="img/fangar-1.jpg" alt="Web de Lo Fangar, portada" loading="lazy"></span></span></span></li>
+          <li class="wc" style="--x:108;--y:10;--xm:118;--ym:16;--w:24;--r:4deg;--z:3;--f:6.2s"><span class="wc__in"><span class="wc__float"><span class="mini"><span class="mini__bar"><i></i><i></i><i></i></span><img src="img/of-1.jpg" alt="Web de Les Oficines, portada" loading="lazy"></span></span></span></li>
+          <li class="wc" style="--x:120;--y:56;--xm:150;--ym:55;--w:19;--r:-3deg;--z:3;--f:6.8s"><span class="wc__in"><span class="wc__float"><span class="mini"><span class="mini__bar"><i></i><i></i><i></i></span><img src="img/palou-3.jpg" alt="Web de Casa Palou, detall" loading="lazy"></span></span></span></li>
+          <li class="wc" style="--x:138;--y:24;--xm:192;--ym:24;--w:9;--r:-5deg;--z:4;--f:7.2s"><span class="wc__in"><span class="wc__float"><span class="phone"><img src="img/of-m.jpg" alt="Web de Les Oficines al mòbil" loading="lazy"></span></span></span></li>
+          <li class="wc" style="--x:150;--y:60;--xm:218;--ym:62;--w:21;--r:3deg;--z:3;--f:5.8s"><span class="wc__in"><span class="wc__float"><span class="mini"><span class="mini__bar"><i></i><i></i><i></i></span><img src="img/fangar-2.jpg" alt="Web de Lo Fangar, les cases" loading="lazy"></span></span></span></li>
+          <li class="wc" style="--x:163;--y:8;--xm:262;--ym:12;--w:22;--r:-4deg;--z:3;--f:6.4s"><span class="wc__in"><span class="wc__float"><span class="mini"><span class="mini__bar"><i></i><i></i><i></i></span><img src="img/palou-2.jpg" alt="Web de Casa Palou, els apartaments" loading="lazy"></span></span></span></li>
+          <li class="wc" style="--x:178;--y:48;--xm:292;--ym:50;--w:22;--r:4deg;--z:4;--f:6.6s"><span class="wc__in"><span class="wc__float"><span class="mini"><span class="mini__bar"><i></i><i></i><i></i></span><img src="img/fangar-3.jpg" alt="Web de Lo Fangar, la finca" loading="lazy"></span></span></span></li>
+        </ul>
+        <div class="winfo__veil" id="wveil"></div>
+        <div class="winfo" id="winfo">
+          <h2>Cada web, feta per a <em>la seva casa.</em></h2>
+          <p>Res de plantilles: dissenyem cada web a partir de la casa, les fotos i la manera de rebre de cada família.</p>
+          <div class="btns"><a class="btn btn--olive" href="#contacte">Demana la teva proposta</a><a class="btn btn--glass" href="#proces">Com la fem</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- BUILD: de la primera trucada a online -->
+  <section class="build" id="proces" aria-labelledby="proces-h">
+    <div class="stage">
+      <div class="wrap build__wrap">
+        <h2 class="build__title" id="proces-h">De la primera trucada a la web <em class="it">online.</em></h2>
+        <div class="build__grid">
+        <div>
+          <div class="counter" aria-hidden="true"><small>Dia</small><span id="day">1</span></div>
+          <ol class="steps">
+            <span class="steps__fill" id="stepsFill"></span>
+            <li class="step on"><small>DIA 1</small><h3>Ens expliques la casa</h3><p><span>Una trucada o una visita. Ens passes les fotos, els textos i el codi d'establiment. Res més.</span></p></li>
+            <li class="step"><small>DIA 2 – 10</small><h3>Dissenyem i connectem</h3><p><span>Fem la web i hi connectem el check-in, el calendari i els correus. Et passem un enllaç per veure-la.</span></p></li>
+            <li class="step"><small>DIA 14</small><h3>Online i en regla</h3><p><span>Publiquem amb el teu domini. La primera reserva ja arriba amb el registre fet.</span></p></li>
+          </ol>
+        </div>
+        <div class="browser" aria-hidden="true">
+          <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url" id="url">previsualització · privada</span></div>
+          <div class="browser__view">
+            <div class="wire" id="wire">
+              <div>LOGO · MENÚ</div>
+              <div>TITULAR · FOTO DE LA CASA</div>
+              <div class="wire__row"><span>LES CASES</span><span>CALENDARI</span><span>RESERVA</span></div>
+            </div>
+            <div class="site" id="site"><img src="img/of-ca-full.jpg" alt="" loading="lazy"></div>
+            <div class="toast" id="toast"><span class="ico ico--ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><b>Primera reserva confirmada</b><small>Registre dels Mossos enviat automàticament</small></span></div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW: abans i després, i els serveis -->
+  <section class="how" id="com-treballem" aria-labelledby="how-h">
+    <div class="stage">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="how__head"><h2 id="how-h">Com <em>treballem</em></h2></div>
+
+      <div class="mon" id="mon" aria-hidden="true">
+        <div class="mon__screen">
+          <div class="mon__view">
+            <!-- ABANS: una web de casa rural de fa quinze anys (esbós inventat) -->
+            <div class="mock old">
+              <div class="old__bar"><span>Telèfon i reserves per correu electrònic</span><span>CAT | ESP | ENG</span></div>
+              <div class="old__head">
+                <div class="old__logo"><b>Mas del Roure</b><small>CASA DE TURISME RURAL</small></div>
+                <div class="old__menu"><span>INICI</span><span>LA CASA</span><span>HABITACIONS</span><span>ACTIVITATS</span><span>GALERIA</span><span>CONTACTE</span></div>
+              </div>
+              <div class="old__slide ph-hero">
+                <div class="old__cap"><b>Benvinguts a Mas del Roure</b><span>Gaudiu de la natura i la tranquil·litat</span></div>
+                <div class="old__dots"><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="old__row">
+                <div class="old__box"><i class="ph1"></i><b>HABITACIONS</b>Disposem de 5 habitacions dobles amb bany i calefacció...<br><u>Llegir més »</u></div>
+                <div class="old__box"><i class="ph2"></i><b>LA CASA</b>Masia del segle XVIII restaurada, amb jardí i barbacoa...<br><u>Llegir més »</u></div>
+                <div class="old__box"><i class="ph3"></i><b>TARIFES</b>Consulteu disponibilitat i preus per correu electrònic...<br><u>Llegir més »</u></div>
+              </div>
+              <div class="old__cookie">Aquest lloc web utilitza galetes per millorar la vostra experiència. <b>ACCEPTAR</b> <u>Més informació</u></div>
+            </div>
+            <!-- DESPRÉS: la mateixa casa amb Sojorn -->
+            <div class="mock new" id="mockNew">
+              <div class="new__img ph-hero"></div>
+              <div class="new__nav"><b>Mas del <i>Roure</i></b><span>La casa</span><span>L'entorn</span><span>Opinions</span><span>Reservar</span></div>
+              <div class="new__hero"><small>LLUÇANÈS · OSONA</small><h4>Una masia de pedra <i>entre roures.</i></h4><p>Cinc habitacions, llar de foc i un jardí per allargar les sobretaules.</p></div>
+              <div class="new__book"><div>ENTRADA<b>Dv. 12 des.</b></div><div>SORTIDA<b>Dg. 14 des.</b></div><div>HOSTES<b>6 hostes</b></div><span>RESERVAR</span></div>
+              <div class="new__chip"><i>✓</i><span><b>Disponible aquestes dates</b>Reserva directa, sense comissions</span></div>
+            </div>
+            <i class="scan" id="scan"></i>
+          </div>
+        </div>
+        <div class="mon__chin"><span class="state" id="state">Abans</span></div><div class="mon__neck"></div><div class="mon__foot"></div>
+      </div>
+
+      <div class="svc s1" data-i="0"><div class="svc__float">
+        <div class="svc__top"><span class="ico ico--ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16v12H4z"/><path d="M4 10h16M9 14h3"/></svg></span><span><b>Disseny a mida</b><small>Pensat per a la teva casa</small></span></div>
+        <div class="rowx"><span>Fotos i textos</span><small>revisats</small></div>
+        <div class="rowx"><span>Català, castellà…</span><small>inclosos</small></div>
+        <div class="rowx"><span>Mòbil</span><small>primer</small></div>
+      </div></div>
+      <div class="svc svc--tint s2" data-i="1"><div class="svc__float" style="animation-delay:-2s">
+        <div class="svc__top"><span class="ico ico--ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Reserva directa</b><small>Des de la teva web</small></span></div>
+        <div class="big">0 % <small>de comissió</small></div>
+        <span class="pill">Paga i senyal al teu compte</span>
+      </div></div>
+      <div class="svc s3" data-i="2"><div class="svc__float" style="animation-delay:-4s">
+        <div class="svc__top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></svg></span><span><b>Calendari</b><small>Sense dobles reserves</small></span></div>
+        <div class="rowx"><span><i class="dot"></i>Booking</span><small>sincronitzat</small></div>
+        <div class="rowx"><span><i class="dot"></i>EscapadaRural</span><small>sincronitzat</small></div>
+      </div></div>
+      <div class="svc s4" data-i="3"><div class="svc__float" style="animation-delay:-1s">
+        <div class="svc__top"><span class="ico ico--ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><span><b>Registre de viatgers</b><small>Check-in en línia</small></span></div>
+        <div class="big">6 <small>hostes registrats</small></div>
+        <div class="bar"><i></i></div>
+        <span class="pill">✓ Enviat als Mossos</span>
+      </div></div>
+      <div class="svc svc--tint s5" data-i="4"><div class="svc__float" style="animation-delay:-3s">
+        <div class="svc__top"><span class="ico ico--dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19h16M7 15V9M12 15V5M17 15v-4"/></svg></span><span><b>Taxa turística</b><small>Abril i octubre</small></span></div>
+        <div class="big">16,20 € <small>6 × 3 nits</small></div>
+        <span class="pill">Resum per a la gestoria</span>
+      </div></div>
+      <div class="svc s6" data-i="5"><div class="svc__float" style="animation-delay:-5s">
+        <div class="svc__top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></span><span><b>Correu a l'hoste</b><small>3 dies abans</small></span></div>
+        <div class="mail">Benvinguts al Mas del Roure: com arribar-hi i normes de la casa.</div>
+      </div></div>
+      <div class="who" id="who"><span class="av">S</span>I Sojorn, al teu costat per WhatsApp</div>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section class="sec" id="preus" aria-labelledby="preus-h">
+    <div class="wrap">
+      <div class="sec-head sec-head--c reveal">
+        <h2 class="h2" id="preus-h">Preu tancat, <em>IVA inclòs.</em></h2>
+        <p>Saps què pagues abans de dir que sí. La web en tres terminis, i l'últim quan està publicada i t'agrada.</p>
+      </div>
+      <div class="plans">
+        <article class="plan reveal">
+          <h3 class="plan__name">Essencial</h3>
+          <p class="plan__for">Per a una casa petita que vol una web bonica i en regla.</p>
+          <p class="plan__price"><strong>690 €</strong></p>
+          <p class="plan__terms">o 3 terminis de 230 €</p>
+          <div class="plan__fee"><span>Quota mensual</span><b>29 €</b></div>
+          <ul>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Web d'una pàgina amb galeria i formulari</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Check-in en línia i registre als Mossos</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Avís de la taxa a l'abril i l'octubre</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Confirmació automàtica a l'hoste</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Un canvi a la web cada trimestre</li>
+          </ul>
+          <a class="btn btn--ghost" href="#contacte">Vull l'Essencial</a>
+        </article>
+        <article class="plan plan--hot reveal">
+          <div class="badge" aria-hidden="true">El més<br>triat</div>
+          <h3 class="plan__name">Complet</h3>
+          <p class="plan__for">Per a la majoria de cases: reserves directes i paperassa resolta.</p>
+          <p class="plan__price"><strong>990 €</strong></p>
+          <p class="plan__terms">o 3 terminis de 330 €</p>
+          <div class="plan__fee"><span>Quota mensual</span><b>49 €</b></div>
+          <ul>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Web completa amb calendari i reserva directa</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Paga i senyal directa al teu compte</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Calendari sincronitzat amb els portals</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Registre als Mossos i taxa calculada</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Correus a l'hoste i avís a la neteja</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Un canvi a la web cada mes</li>
+          </ul>
+          <a class="btn btn--olive" href="#contacte">Vull el Complet</a>
+        </article>
+        <article class="plan reveal">
+          <h3 class="plan__name">Premium</h3>
+          <p class="plan__for">Per a cases que volen omplir més i rebre hostes de fora.</p>
+          <p class="plan__price"><strong>1.490 €</strong></p>
+          <p class="plan__terms">o 3 terminis de 497 €</p>
+          <div class="plan__fee"><span>Quota mensual</span><b>69 €</b></div>
+          <ul>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Tot el Complet, en quatre idiomes</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Posicionament local a Google</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Extres a la reserva: esmorzar, llenya…</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Club d'hostes i petició de ressenyes</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Revisió anual de tarifes i fitxes</li>
+            <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Dos canvis a la web cada mes</li>
+          </ul>
+          <a class="btn btn--ghost" href="#contacte">Vull el Premium</a>
+        </article>
+      </div>
+      <div class="prices__note reveal">
+        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Sense interessos</span>
+        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>El domini i els textos, teus</span>
+        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Pots pujar de pack quan vulguis</span>
+      </div>
+      <div class="prices__extra reveal">
+        <p>Ja tens web? Hi connectem el registre, la taxa i el calendari.</p>
+        <b>290 €</b>
+      </div>
+    </div>
+  </section>
+  <div class="endstack" id="endstack">
+  <!-- FAQ -->
+  <section class="sec faq" id="preguntes" aria-labelledby="faq-h">
+    <div class="wrap faq__grid">
+      <div class="faq__side reveal">
+        <h2 class="h2" id="faq-h">Preguntes <em>freqüents</em></h2>
+        <p>El que més ens pregunten abans de començar.</p>
+        <div class="faq__ask">
+          <b>No hi és la teva pregunta?</b>
+          <span>Escriu-nos i et contestem nosaltres, no un robot.</span>
+          <a class="btn btn--dark" href="#contacte">Escriu-nos</a>
+        </div>
+      </div>
+      <div class="faq__list reveal">
+          <div class="qa"><h3><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa0">Quant costa una web?<span class="qa__ico" aria-hidden="true"></span></button></h3><div class="qa__a" id="qa0"><div><p>Depèn del pack: 690, 990 o 1.490 €, IVA inclòs, més una quota de 29, 49 o 69 € al mes. Abans de començar et donem el preu tancat per escrit.</p></div></div></div>
+          <div class="qa"><h3><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa1">Com es paga?<span class="qa__ico" aria-hidden="true"></span></button></h3><div class="qa__a" id="qa1"><div><p>La web, en tres terminis sense interessos: quan signem, quan està acabada i quan es publica. Si no t'agrada, l'últim no el pagues. La quota té un any de permanència i després va mes a mes.</p></div></div></div>
+          <div class="qa"><h3><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa2">Quant es tarda a tenir-la?<span class="qa__ico" aria-hidden="true"></span></button></h3><div class="qa__a" id="qa2"><div><p>Unes dues setmanes des que tenim les fotos, els textos i el codi d'establiment.</p></div></div></div>
+          <div class="qa"><h3><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa3">He de deixar Booking o EscapadaRural?<span class="qa__ico" aria-hidden="true"></span></button></h3><div class="qa__a" id="qa3"><div><p>No. Amb el pack Complet el calendari es sincronitza amb els portals, i les reserves que entren per la teva web no paguen comissió.</p></div></div></div>
+          <div class="qa"><h3><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa4">Com funciona el registre dels Mossos?<span class="qa__ico" aria-hidden="true"></span></button></h3><div class="qa__a" id="qa4"><div><p>L'hoste fa el check-in en línia abans d'arribar, i el proveïdor de check-in envia les dades als Mossos. Sojorn no guarda els DNI dels hostes.</p></div></div></div>
+          <div class="qa"><h3><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa5">I la taxa turística?<span class="qa__ico" aria-hidden="true"></span></button></h3><div class="qa__a" id="qa5"><div><p>La calculem a cada reserva i te la deixem preparada per a la gestoria, amb un avís a l'abril i a l'octubre. La declaració la presenta la teva gestoria.</p></div></div></div>
+          <div class="qa"><h3><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa6">Puc demanar canvis?<span class="qa__ico" aria-hidden="true"></span></button></h3><div class="qa__a" id="qa6"><div><p>Sí. Preus, fotos, normes o textos: ens ho demanes per WhatsApp i ho fem. Cada pack inclou uns quants canvis al mes.</p></div></div></div>
+          <div class="qa"><h3><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa7">De qui és la web?<span class="qa__ico" aria-hidden="true"></span></button></h3><div class="qa__a" id="qa7"><div><p>Teva. El domini i els textos són teus, i si un dia marxes te'ls quedes.</p></div></div></div>
+          <div class="qa"><h3><button type="button" class="qa__q" aria-expanded="false" aria-controls="qa8">I si ja tinc web?<span class="qa__ico" aria-hidden="true"></span></button></h3><div class="qa__a" id="qa8"><div><p>Hi connectem el registre, la taxa i el calendari per 290 €, més la quota del pack.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contacte" aria-labelledby="contact-h">
+    <div class="contact__panel">
+      <svg class="close__stack" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><rect x="2" y="2.5" width="20" height="5.5" rx="2.75"/><rect x="2" y="9.25" width="14" height="5.5" rx="2.75"/><rect x="2" y="16" width="8" height="5.5" rx="2.75"/></svg>
+      <div class="contact__text">
+        <h2 id="contact-h">Parlem de la teva <span>casa.</span></h2>
+        <p>Ens deixes quatre dades, et truquem quinze minuts i et diem preu i termini per escrit. Sense compromís.</p>
+        <ol class="contact__steps">
+          <li><b>1</b>Omples el formulari</li>
+          <li><b>2</b>Et truquem quinze minuts</li>
+          <li><b>3</b>Reps la proposta per escrit</li>
+        </ol>
+        <div class="contact__direct">
+          <a href="mailto:hola@sojorn.example"><small>Correu</small>hola@sojorn.example</a>
+          <a href="#contacte"><small>WhatsApp</small>Escriu-nos un missatge</a>
+        </div>
+      </div>
+      <form class="form" id="form" novalidate data-endpoint="" action="mailto:hola@sojorn.example" method="post">
+        <div class="form__row">
+          <label class="field"><span>Nom</span><input name="nom" autocomplete="name" required></label>
+          <label class="field"><span>Telèfon o WhatsApp</span><input name="telefon" type="tel" autocomplete="tel" required></label>
+        </div>
+        <div class="form__row">
+          <label class="field"><span>Correu <i>(opcional)</i></span><input name="correu" type="email" autocomplete="email"></label>
+          <label class="field"><span>Casa i municipi</span><input name="casa" required></label>
+        </div>
+        <fieldset class="chips"><legend>Què necessites?</legend>
+          <label><input type="radio" name="necessitat" value="Una web nova" checked><span>Una web nova</span></label>
+          <label><input type="radio" name="necessitat" value="Renovar la web"><span>Renovar la web</span></label>
+          <label><input type="radio" name="necessitat" value="Registre i taxa a la meva web"><span>Registre i taxa a la meva web</span></label>
+          <label><input type="radio" name="necessitat" value="Encara no ho sé"><span>Encara no ho sé</span></label>
+        </fieldset>
+        <fieldset class="chips"><legend>Quin pack t'interessa?</legend>
+          <label><input type="radio" name="pack" value="Essencial"><span>Essencial</span></label>
+          <label><input type="radio" name="pack" value="Complet" checked><span>Complet</span></label>
+          <label><input type="radio" name="pack" value="Premium"><span>Premium</span></label>
+          <label><input type="radio" name="pack" value="M'ho recomaneu"><span>M'ho recomaneu</span></label>
+        </fieldset>
+        <label class="field"><span>Vols afegir alguna cosa? <i>(opcional)</i></span><textarea name="missatge" rows="3"></textarea></label>
+        <label class="check"><input type="checkbox" name="privacitat" required><span>He llegit i accepto la <a href="#">política de privacitat</a>.</span></label>
+        <button class="btn btn--olive form__send" type="submit">Envia la sol·licitud</button>
+        <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <a class="logo" href="#top" aria-label="Sojorn, inici"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="2.5" width="20" height="5.5" rx="2.75"/><rect x="2" y="9.25" width="14" height="5.5" rx="2.75"/><rect x="2" y="16" width="8" height="5.5" rx="2.75"/></svg>sojorn</a>
+  <span>Webs per a cases rurals de Catalunya · © 2026</span>
+  <nav aria-label="Legal"><a href="#">Avís legal</a><a href="#">Privacitat</a><a href="#">Galetes</a></nav>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seg = (p, a, b) => clamp((p - a) / (b - a));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+
+  // smooth scroll
+  if (!reduce && window.Lenis) {
+    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const id = a.getAttribute('href'); if (id.length < 2) return;
+      const el = $(id); if (!el) return;
+      e.preventDefault(); lenis.scrollTo(el, { duration: 1.4 });
+    }));
+  }
+
+  // reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  $$('.reveal').forEach(el => io.observe(el));
+  $$('.plan').forEach((el, i) => el.style.transitionDelay = (i * 90) + 'ms');
+
+
+  // FAQ accordion
+  $$('.qa__q').forEach(b => b.addEventListener('click', () => {
+    const qa = b.closest('.qa'), open = !qa.classList.contains('open');
+    $$('.qa.open').forEach(o => { if (o !== qa) { o.classList.remove('open'); o.querySelector('.qa__q').setAttribute('aria-expanded', 'false'); } });
+    qa.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+  }));
+
+  // contact form: with no endpoint yet, it prepares an email to Sojorn
+  const form = $('#form'), msg = $('#formMsg');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    let ok = true;
+    form.querySelectorAll('[required]').forEach(el => {
+      const bad = el.type === 'checkbox' ? !el.checked : !el.value.trim();
+      (el.closest('.field') || el.closest('.check')).classList.toggle('bad', bad);
+      if (bad) ok = false;
+    });
+    if (!ok) { msg.textContent = 'Falten algunes dades: el nom, el telèfon, la casa i acceptar la privacitat.'; return; }
+    const d = Object.fromEntries(new FormData(form));
+    const body = `Nom: ${d.nom}\nTelèfon: ${d.telefon}\nCorreu: ${d.correu || '-'}\nCasa: ${d.casa}\nNecessito: ${d.necessitat}\nPack: ${d.pack}\n\n${d.missatge || ''}`;
+    if (form.dataset.endpoint) {
+      try {
+        const r = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        if (!r.ok) throw new Error();
+        form.reset(); msg.textContent = `Gràcies, ${d.nom}. Hem rebut la sol·licitud i et trucarem aviat.`; return;
+      } catch { msg.textContent = 'No s\'ha pogut enviar. Escriu-nos a hola@sojorn.example.'; return; }
+    }
+    location.href = `mailto:hola@sojorn.example?subject=${encodeURIComponent('Proposta per a ' + d.casa)}&body=${encodeURIComponent(body)}`;
+    msg.textContent = 'S\'ha obert el teu correu amb la sol·licitud preparada. Només cal enviar-la.';
+  });
+
+  const progress = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (el.offsetHeight - innerHeight)); };
+
+  const nav = $('#nav');
+  // work
+  const hero = $('#top'), work0 = $('#webs');
+  const work = $('#webs'), wl = $$('.wt > span'), strip = $('#wcards'), wcs = $$('.wc'), winfo = $('#winfo'), wveil = $('#wveil');
+  // build
+  const build = $('#proces'), day = $('#day'), steps = $$('.step'), fill = $('#stepsFill');
+  const wireBoxes = $$('#wire > div'), wire = $('#wire'), site = $('#site'), siteImg = $('#site img'), toast = $('#toast'), url = $('#url');
+  // how
+  const how = $('#com-treballem'), mockNew = $('#mockNew'), scan = $('#scan'), state = $('#state'), svcs = $$('.svc'), who = $('#who');
+
+  let lastY = 0;
+  function frame() {
+    const y = scrollY;
+    if (y > 400 && y > lastY + 4) nav.classList.add('is-hidden');
+    else if (y < lastY - 4 || y < 400) nav.classList.remove('is-hidden');
+    lastY = y;
+
+    // HERO: it holds while "Webs que hem fet" slides over it, the same way the form covers the FAQ
+    hero.style.setProperty('--hero-top', Math.min(0, innerHeight - hero.offsetHeight) + 'px');
+    const hc = clamp(1 - work0.getBoundingClientRect().top / (innerHeight * .85));
+    hero.style.transform = `scale(${(1 - hc * .06).toFixed(4)})`;
+    hero.style.opacity = (1 - hc).toFixed(3);
+
+    // WORK: the panel settles from full screen to its card, title and screenshots settle together,
+    // the screenshots run as a carousel, then the message
+    const w = progress(work);
+    const tIn = ease(seg(w, 0, .08)), tOut = seg(w, .5, .62);
+    wl.forEach((l, i) => {
+      const dir = i === 1 ? 1 : -1;
+      l.style.transform = `translateX(${dir * (1 - tIn) * 70}%)`;
+      l.style.opacity = (tIn * (1 - tOut * .85)).toFixed(3);
+    });
+    wcs.forEach(c => {
+      if (c.dataset.c === undefined) return;
+      const e = ease(seg(w, .03 + c.dataset.c * .025, .13 + c.dataset.c * .025));
+      c.style.opacity = e.toFixed(3);
+      c.style.transform = `translateY(${((1 - e) * 90).toFixed(1)}px) scale(${(.82 + .18 * e).toFixed(3)})`;
+    });
+    const panelW = strip.offsetWidth;
+    const right = Math.max(...wcs.map(c => c.offsetLeft + c.offsetWidth));
+    const sx = -easeIO(seg(w, .2, .97)) * (right - panelW * .35);
+    strip.style.transform = `translate3d(${sx.toFixed(1)}px,0,0)`;
+    const inf = ease(seg(w, .52, .66));
+    winfo.style.opacity = inf;
+    winfo.style.transform = `translate(-50%, calc(-50% + ${(1 - inf) * 30}px))`;
+    winfo.classList.toggle('on', inf > .5);
+    wveil.style.opacity = inf;
+
+    // BUILD
+    const p = progress(build);
+    day.textContent = Math.max(1, Math.min(14, Math.round(1 + seg(p, .04, .9) * 13)));
+    const active = p < .3 ? 0 : p < .62 ? 1 : 2;
+    steps.forEach((s, i) => s.classList.toggle('on', i === active));
+    fill.style.setProperty('--p', seg(p, 0, .9).toFixed(3));
+    wireBoxes.forEach((b, i) => b.classList.toggle('in', p > .02 + i * .07));
+    const siteIn = ease(seg(p, .3, .45));
+    wire.style.opacity = 1 - siteIn;
+    site.style.opacity = siteIn;
+    site.style.filter = `blur(${((1 - seg(p, .32, .56)) * 14).toFixed(1)}px) saturate(${(.4 + seg(p, .32, .56) * .6).toFixed(2)})`;
+    const sp = ease(seg(p, .64, .9));
+    siteImg.style.transform = `translateY(${-(sp * siteImg.offsetHeight * (window.BOOK_AT || .73))}px)`;
+    toast.classList.toggle('in', p > .9);
+    url.textContent = p > .62 ? 'lesoficines.cat' : 'previsualització · privada';
+
+    // HOW: before -> after wipe, then the services, one by one
+    const q = progress(how);
+    const wipe = easeIO(seg(q, .1, .36));
+    mockNew.style.clipPath = `inset(0 ${(100 - wipe * 100).toFixed(2)}% 0 0)`;
+    scan.style.left = (wipe * 100) + '%';
+    scan.style.opacity = wipe > 0 && wipe < 1 ? 1 : 0;
+    state.textContent = wipe > .5 ? 'Després, amb Sojorn' : 'Abans';
+    state.classList.toggle('is-after', wipe > .5);
+    if (innerWidth < 900) {
+      const k = Math.floor((q - .42) / .075);
+      svcs.forEach(s => s.classList.toggle('in', +s.dataset.i === Math.min(k, 5)));
+    } else svcs.forEach(s => s.classList.toggle('in', q > .42 + (+s.dataset.i) * .07));
+    who.classList.toggle('in', q > .42 + 6 * .07);
+
+
+    // END STACK: the FAQ holds while the contact panel slides over it
+    const fq = $('#preguntes'), ct = $('#contacte');
+    fq.style.setProperty('--faq-top', Math.min(0, innerHeight - fq.offsetHeight) + 'px');
+    const cover = clamp(1 - ct.getBoundingClientRect().top / innerHeight);
+    fq.style.transform = `scale(${(1 - cover * .05).toFixed(4)})`;
+    fq.style.opacity = (1 - cover * .55).toFixed(3);
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
