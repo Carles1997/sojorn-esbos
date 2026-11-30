@@ -324,19 +324,19 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
 
 /* ABOUT */
 .about{padding:40px var(--gut) 0}
-.about__panel{position:relative;overflow:hidden;max-width:1500px;margin:0 auto;border-radius:36px;background:radial-gradient(90% 90% at 100% 0%,#3d4719 0%,var(--olive-dark) 45%,var(--olive-abyss) 100%);color:#f4f2ea;padding:clamp(40px,6vw,90px) clamp(24px,6vw,90px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center}
+.about__panel{position:relative;overflow:hidden;max-width:1180px;margin:0 auto;border-radius:32px;background:radial-gradient(90% 90% at 100% 0%,#3d4719 0%,var(--olive-dark) 45%,var(--olive-abyss) 100%);color:#f4f2ea;padding:clamp(32px,4.5vw,64px) clamp(24px,5vw,72px);display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
 .about__panel::after{content:"";position:absolute;left:-10%;bottom:-40%;width:55%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(180,191,114,.22),transparent 65%);pointer-events:none}
 .about__photo{position:relative;z-index:1;margin:0}
-.about__photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:28px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.about__photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
 .about__photo figcaption{margin-top:12px;font-size:14px;color:#b9bfa6}
 .about__copy{position:relative;z-index:1}
-.about__copy h2{font-size:clamp(40px,5vw,72px);color:#fff}
+.about__copy h2{font-size:clamp(32px,3.6vw,52px);color:#fff}
 .about__copy h2 span{display:block;color:var(--olive-mid)}
-.about__copy p{margin-top:20px;font-size:18px;line-height:1.6;color:#d6d9c8;max-width:520px}
-.about__credits{display:grid;gap:10px;margin-top:32px}
-.about__credit{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:background .3s}
+.about__copy p{margin-top:16px;font-size:17px;line-height:1.6;color:#d6d9c8;max-width:520px}
+.about__credits{display:grid;gap:8px;margin-top:24px}
+.about__credit{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:9px 16px 9px 9px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:background .3s}
 .about__credit:hover{background:rgba(255,255,255,.11)}
-.about__ico{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(180,191,114,.18);color:var(--olive-mid)}
+.about__ico{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(180,191,114,.18);color:var(--olive-mid)}
 .about__ico svg{width:18px;height:18px}
 .about__credit dt{font-weight:600;color:#fff}
 .about__credit dd{font-size:14px;color:var(--olive-mid);text-align:right}
@@ -454,7 +454,7 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
   .who{bottom:5vh}
   .svc-dots{display:flex}
   .plans{display:flex;gap:14px;max-width:none;margin:40px calc(-1 * var(--gut)) 0;padding:30px 13vw 18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .plans{align-items:flex-start}
+  .plans{align-items:stretch}
   .plans::-webkit-scrollbar{display:none}
   .plan{flex:0 0 74vw;max-width:360px;scroll-snap-align:center;scroll-snap-stop:always}
   .plan.reveal,.plan.reveal.in{opacity:1}
@@ -487,9 +487,11 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
   .badge{width:70px;height:70px;font-size:11.5px;top:-18px;right:16px}
   .faq__grid{grid-template-columns:1fr}
   .about{padding-top:20px}
-  .about__panel{grid-template-columns:1fr;border-radius:24px;gap:28px}
-  .about__photo img{aspect-ratio:1;border-radius:20px}
-  .about__copy p{font-size:16.5px}
+  .about__panel{grid-template-columns:1fr;border-radius:24px;gap:22px;padding:22px 20px 26px}
+  .about__photo img{aspect-ratio:16/10;object-position:50% 28%;border-radius:16px}
+  .about__photo figcaption{margin-top:8px;font-size:12.5px}
+  .about__copy h2{font-size:30px}
+  .about__copy p{font-size:15.5px;margin-top:12px}
   .about__credit{grid-template-columns:auto 1fr;border-radius:18px;row-gap:2px}
   .about__credit dd{grid-column:2;text-align:left;font-size:13.5px}
   .about__ico{grid-row:span 2}
@@ -755,7 +757,6 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
             <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Venda d'extres a la reserva: esmorzar, llenya, sortida tardana</li>
             <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Dos canvis al mes i una revisió de temporada amb tu</li>
           </ul>
-          <p class="plan__why">20 € al mes més que el Complet: menys que la comissió de Booking d'una sola reserva.</p>
           <a class="btn btn--ghost" href="#contacte">Vull el Premium</a>
         </article>
       </div>
@@ -775,7 +776,7 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
   <section class="about" id="qui-soc" aria-labelledby="about-h">
     <div class="about__panel">
       <figure class="about__photo reveal">
-        <img src="img/carles.jpg" alt="Carles Serra, fundador de Sojorn, somrient amb una samarreta negra" width="900" height="900" loading="lazy">
+        <img src="img/carles.jpg" alt="Carles Serra, fundador de Sojorn, somrient amb una samarreta negra" width="1200" height="1200" loading="lazy">
         <figcaption>Carles Serra, Sojorn.</figcaption>
       </figure>
       <div class="about__copy reveal">
