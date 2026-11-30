@@ -272,6 +272,10 @@ html[data-font="b"] .how__head h2 em,html[data-font="c"] .how__head h2 em{font-s
 .s5{left:calc(50% + min(25vw,360px) + 10px);top:52%}
 .s6{left:calc(50% + min(25vw,360px) - 60px);top:76%}
 .who{left:50%;bottom:5vh;margin-left:-150px}
+.svc-dots{position:absolute;left:0;right:0;bottom:calc(19vh - 26px);z-index:4;display:none;justify-content:center;gap:7px;opacity:0;transition:opacity .4s}
+.svc-dots.on{opacity:1}
+.svc-dots i{width:7px;height:7px;border-radius:50%;background:rgba(27,32,20,.2);transition:background .3s,width .4s var(--ease)}
+.svc-dots i.on{width:22px;border-radius:4px;background:var(--olive-deep)}
 
 /* PRICES */
 .sec{padding:140px 0}
@@ -287,6 +291,7 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px;align-items:stretch}
+.plan-dots{display:none}
 .plan{position:relative;display:flex;flex-direction:column;padding:34px 30px 30px;border-radius:28px;background:var(--card);border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s var(--ease),opacity 1s var(--ease)}
 .plan:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .plan__name{font-size:28px}
@@ -379,6 +384,8 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
 .check.bad{color:#b0412e}
 .form__send{justify-content:center;width:100%;height:56px;font-size:16.5px;background:var(--olive-dark);color:#fff}
 .form__send:hover{background:var(--olive-deep)}
+.fstep{display:grid;gap:16px}
+.fq,.fprog,.fnav{display:none}
 .form__msg{font-size:14.5px;color:var(--olive-deep);min-height:1px}
 .form__msg:empty{display:none}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;max-width:1500px;margin:0 auto;padding:34px clamp(24px,6vw,90px) 30px;font-size:14px;color:var(--muted)}
@@ -387,6 +394,7 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
 .foot a:hover{color:var(--ink)}
 
 
+@keyframes fstep{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
 /* responsive */
 @media (max-width:1180px){
   .s1,.s4{display:none}
@@ -415,18 +423,47 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
   .steps::before,.steps__fill{display:none}
   .step::before{left:-27px}
   .toast{font-size:12px;padding:9px 14px 9px 9px}
-  .how{height:380vh}
+  .how{height:760vh}
+  .s1,.s4{display:block}
   .mon{width:92vw;top:calc(max(92px,11vh) + 70px)}
   .mon__neck{height:34px}
   .svc{width:min(300px,86vw);left:50%!important;right:auto!important;top:auto!important;bottom:19vh;margin-left:calc(min(300px,86vw) / -2)}
   .who{bottom:5vh}
-  .plans{grid-template-columns:1fr;max-width:480px;margin-left:auto;margin-right:auto}
+  .svc-dots{display:flex}
+  .plans{display:flex;gap:14px;max-width:none;margin:40px calc(-1 * var(--gut)) 0;padding:30px 13vw 18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .plans::-webkit-scrollbar{display:none}
+  .plan{flex:0 0 74vw;max-width:360px;scroll-snap-align:center;scroll-snap-stop:always}
+  .plan.reveal,.plan.reveal.in{opacity:1}
+  .plans .plan{transform:scale(.94);opacity:.75;transition:transform .45s var(--ease),opacity .45s,box-shadow .45s}
+  .plans .plan.is-cur{transform:none;opacity:1}
+  .plans .plan--hot.reveal.in:not(.is-cur),.plans .plan--hot:not(.is-cur){transform:scale(.94)}
+  .plan-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+  .plan-dots button{width:8px;height:8px;padding:0;border-radius:50%;background:rgba(27,32,20,.22);transition:width .4s var(--ease),background .3s}
+  .plan-dots button[aria-selected="true"]{width:24px;border-radius:5px;background:var(--olive-deep)}
   .plan--hot,.plan--hot.reveal.in{transform:none}.plan--hot:hover{transform:translateY(-4px)}
   .prices__extra{flex-direction:column;text-align:center}
   .faq__grid{grid-template-columns:1fr}
   .faq__side{position:static}
   .contact__panel{grid-template-columns:1fr;border-radius:24px}
   .form__row{grid-template-columns:1fr}
+  .contact__steps{display:none}
+  .contact__text > p{margin-top:16px;font-size:17px}
+  .contact__direct{margin-top:24px;padding-top:18px}
+  .form{gap:18px;min-height:390px;align-content:start}
+  .fprog{display:grid;gap:8px;font-size:13px;font-weight:600;color:var(--olive-deep);letter-spacing:.02em}
+  .fprog i{display:block;height:4px;border-radius:4px;background:var(--bg-2);overflow:hidden}
+  .fprog b{display:block;height:100%;width:25%;border-radius:4px;background:var(--olive);transition:width .5s var(--ease)}
+  .fq{display:block;font:600 22px/1.2 var(--display);letter-spacing:-.02em;color:var(--ink)}
+  .fstep{display:none}
+  .fstep.on{display:grid;animation:fstep .45s var(--ease)}
+  .fstep .chips legend{font-size:13.5px}
+  .fnav{display:flex;gap:10px;margin-top:auto}
+  .fnav .btn{flex:1;justify-content:center;height:52px}
+  .fnav .fback{flex:0 0 auto;padding:0 20px}
+  .fnav .fback[hidden]{display:none}
+  .form.last .fnav .fnext{display:none}
+  .form.last .fnav{margin-top:0}
+  .form:not(.last) .form__send{display:none}
   .sec{padding:100px 0}
 }
 @media (max-width:560px){
@@ -608,6 +645,7 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
         <div class="svc__top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></span><span><b>Correu a l'hoste</b><small>3 dies abans</small></span></div>
         <div class="mail">Benvinguts al Mas del Roure: com arribar-hi i normes de la casa.</div>
       </div></div>
+      <div class="svc-dots" id="svcDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="who" id="who"><span class="av">S</span>I Sojorn, al teu costat per WhatsApp</div>
     </div>
   </section>
@@ -619,7 +657,7 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
         <h2 class="h2" id="preus-h">Preu tancat, <em>IVA inclòs.</em></h2>
         <p>Saps què pagues abans de dir que sí. La web en tres terminis, i l'últim quan està publicada i t'agrada.</p>
       </div>
-      <div class="plans">
+      <div class="plans" id="plans" data-lenis-prevent>
         <article class="plan reveal">
           <h3 class="plan__name">Essencial</h3>
           <p class="plan__for">Per a una casa petita que vol una web bonica i en regla.</p>
@@ -669,6 +707,7 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
           <a class="btn btn--ghost" href="#contacte">Vull el Premium</a>
         </article>
       </div>
+      <div class="plan-dots" id="planDots" role="tablist" aria-label="Packs"><button type="button" aria-label="Essencial"></button><button type="button" aria-label="Complet"></button><button type="button" aria-label="Premium"></button></div>
       <div class="prices__note reveal">
         <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Sense interessos</span>
         <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>El domini i els textos, teus</span>
@@ -725,29 +764,46 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
         </div>
       </div>
       <form class="form" id="form" novalidate data-endpoint="" action="mailto:hola@sojorn.example" method="post">
-        <div class="form__row">
-          <label class="field"><span>Nom</span><input name="nom" autocomplete="name" required></label>
-          <label class="field"><span>Telèfon o WhatsApp</span><input name="telefon" type="tel" autocomplete="tel" required></label>
+        <div class="fprog" aria-hidden="true"><span id="fprogTxt">Pas 1 de 4</span><i><b id="fprogBar"></b></i></div>
+        <div class="fstep on" data-step="0">
+          <p class="fq">Com et dius i on et truquem?</p>
+          <div class="form__row">
+            <label class="field"><span>Nom</span><input name="nom" autocomplete="name" required></label>
+            <label class="field"><span>Telèfon o WhatsApp</span><input name="telefon" type="tel" autocomplete="tel" required></label>
+          </div>
         </div>
-        <div class="form__row">
-          <label class="field"><span>Correu <i>(opcional)</i></span><input name="correu" type="email" autocomplete="email"></label>
-          <label class="field"><span>Casa i municipi</span><input name="casa" required></label>
+        <div class="fstep" data-step="1">
+          <p class="fq">Quina és la teva casa?</p>
+          <div class="form__row">
+            <label class="field"><span>Casa i municipi</span><input name="casa" required></label>
+            <label class="field"><span>Correu <i>(opcional)</i></span><input name="correu" type="email" autocomplete="email"></label>
+          </div>
         </div>
-        <fieldset class="chips"><legend>Què necessites?</legend>
-          <label><input type="radio" name="necessitat" value="Una web nova" checked><span>Una web nova</span></label>
-          <label><input type="radio" name="necessitat" value="Renovar la web"><span>Renovar la web</span></label>
-          <label><input type="radio" name="necessitat" value="Registre i taxa a la meva web"><span>Registre i taxa a la meva web</span></label>
-          <label><input type="radio" name="necessitat" value="Encara no ho sé"><span>Encara no ho sé</span></label>
-        </fieldset>
-        <fieldset class="chips"><legend>Quin pack t'interessa?</legend>
-          <label><input type="radio" name="pack" value="Essencial"><span>Essencial</span></label>
-          <label><input type="radio" name="pack" value="Complet" checked><span>Complet</span></label>
-          <label><input type="radio" name="pack" value="Premium"><span>Premium</span></label>
-          <label><input type="radio" name="pack" value="M'ho recomaneu"><span>M'ho recomaneu</span></label>
-        </fieldset>
-        <label class="field"><span>Vols afegir alguna cosa? <i>(opcional)</i></span><textarea name="missatge" rows="3"></textarea></label>
-        <label class="check"><input type="checkbox" name="privacitat" required><span>He llegit i accepto la <a href="#">política de privacitat</a>.</span></label>
-        <button class="btn btn--olive form__send" type="submit">Envia la sol·licitud</button>
+        <div class="fstep" data-step="2">
+          <p class="fq">Explica'ns què busques</p>
+          <fieldset class="chips"><legend>Què necessites?</legend>
+            <label><input type="radio" name="necessitat" value="Una web nova" checked><span>Una web nova</span></label>
+            <label><input type="radio" name="necessitat" value="Renovar la web"><span>Renovar la web</span></label>
+            <label><input type="radio" name="necessitat" value="Registre i taxa a la meva web"><span>Registre i taxa a la meva web</span></label>
+            <label><input type="radio" name="necessitat" value="Encara no ho sé"><span>Encara no ho sé</span></label>
+          </fieldset>
+          <fieldset class="chips"><legend>Quin pack t'interessa?</legend>
+            <label><input type="radio" name="pack" value="Essencial"><span>Essencial</span></label>
+            <label><input type="radio" name="pack" value="Complet" checked><span>Complet</span></label>
+            <label><input type="radio" name="pack" value="Premium"><span>Premium</span></label>
+            <label><input type="radio" name="pack" value="M'ho recomaneu"><span>M'ho recomaneu</span></label>
+          </fieldset>
+        </div>
+        <div class="fstep" data-step="3">
+          <p class="fq">Alguna cosa més?</p>
+          <label class="field"><span>Vols afegir alguna cosa? <i>(opcional)</i></span><textarea name="missatge" rows="3"></textarea></label>
+          <label class="check"><input type="checkbox" name="privacitat" required><span>He llegit i accepto la <a href="#">política de privacitat</a>.</span></label>
+          <button class="btn btn--olive form__send" type="submit">Envia la sol·licitud</button>
+        </div>
+        <div class="fnav">
+          <button class="btn btn--ghost fback" type="button" id="fBack">Enrere</button>
+          <button class="btn btn--olive fnext" type="button" id="fNext">Següent</button>
+        </div>
         <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -799,6 +855,41 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
 
   // contact form: with no endpoint yet, it prepares an email to Sojorn
   const form = $('#form'), msg = $('#formMsg');
+
+  // phones: the form goes one short step at a time
+  const fsteps = $$('.fstep'), fBack = $('#fBack'), fNext = $('#fNext'), fBar = $('#fprogBar'), fTxt = $('#fprogTxt');
+  let fcur = 0;
+  const stepped = () => innerWidth <= 900;
+  const checkStep = st => {
+    let ok = true;
+    st.querySelectorAll('[required]').forEach(el => {
+      const bad = el.type === 'checkbox' ? !el.checked : !el.value.trim();
+      (el.closest('.field') || el.closest('.check')).classList.toggle('bad', bad);
+      if (bad) ok = false;
+    });
+    return ok;
+  };
+  const showStep = n => {
+    fcur = Math.max(0, Math.min(fsteps.length - 1, n));
+    fsteps.forEach((st, i) => st.classList.toggle('on', i === fcur));
+    form.classList.toggle('last', fcur === fsteps.length - 1);
+    fBack.hidden = fcur === 0;
+    fBar.style.width = ((fcur + 1) / fsteps.length * 100) + '%';
+    fTxt.textContent = `Pas ${fcur + 1} de ${fsteps.length}`;
+    msg.textContent = '';
+  };
+  fNext.addEventListener('click', () => {
+    if (!checkStep(fsteps[fcur])) { msg.textContent = 'Omple aquest pas per continuar.'; return; }
+    showStep(fcur + 1);
+    const first = fsteps[fcur].querySelector('input:not([type=radio]):not([type=checkbox]), textarea');
+    if (first) first.focus({ preventScroll: true });
+  });
+  fBack.addEventListener('click', () => showStep(fcur - 1));
+  form.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && stepped() && fcur < fsteps.length - 1 && e.target.tagName === 'INPUT') { e.preventDefault(); fNext.click(); }
+  });
+  showStep(0);
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     let ok = true;
@@ -821,6 +912,22 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
     msg.textContent = 'S\'ha obert el teu correu amb la sol·licitud preparada. Només cal enviar-la.';
   });
 
+
+  // phones: prices as a sideways carousel that opens on the Complet
+  const plans = $('#plans'), planCards = $$('#plans .plan'), planDots = $$('#planDots button');
+  const centerOn = (card, smooth) => plans.scrollTo({ left: card.offsetLeft - (plans.clientWidth - card.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'instant' });
+  const markPlan = () => {
+    const mid = plans.scrollLeft + plans.clientWidth / 2;
+    let best = 0, dist = Infinity;
+    planCards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < dist) { dist = d; best = i; } });
+    planCards.forEach((c, i) => c.classList.toggle('is-cur', i === best));
+    planDots.forEach((d, i) => d.setAttribute('aria-selected', i === best));
+  };
+  const initPlans = () => { if (innerWidth <= 900) { centerOn(planCards[1], false); } markPlan(); };
+  plans.addEventListener('scroll', () => requestAnimationFrame(markPlan), { passive: true });
+  planDots.forEach((d, i) => d.addEventListener('click', () => centerOn(planCards[i], true)));
+  addEventListener('load', initPlans); addEventListener('resize', initPlans); initPlans();
+
   const progress = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (el.offsetHeight - innerHeight)); };
 
   const nav = $('#nav');
@@ -831,7 +938,7 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
   const build = $('#proces'), day = $('#day'), steps = $$('.step'), fill = $('#stepsFill');
   const wireBoxes = $$('#wire > div'), wire = $('#wire'), site = $('#site'), siteImg = $('#site img'), toast = $('#toast'), url = $('#url');
   // how
-  const how = $('#com-treballem'), mockNew = $('#mockNew'), scan = $('#scan'), state = $('#state'), svcs = $$('.svc'), who = $('#who');
+  const how = $('#com-treballem'), mockNew = $('#mockNew'), scan = $('#scan'), state = $('#state'), svcs = $$('.svc'), who = $('#who'), svcDots = $('#svcDots');
 
   let lastY = 0;
   function frame() {
@@ -905,17 +1012,23 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
 
     // HOW: before -> after wipe, then the services, one by one
     const q = progress(how);
-    const wipe = easeIO(seg(q, .1, .36));
+    const wipe = innerWidth <= 900 ? easeIO(seg(q, .04, .24)) : easeIO(seg(q, .1, .36));
     mockNew.style.clipPath = `inset(0 ${(100 - wipe * 100).toFixed(2)}% 0 0)`;
     scan.style.left = (wipe * 100) + '%';
     scan.style.opacity = wipe > 0 && wipe < 1 ? 1 : 0;
     state.textContent = wipe > .5 ? 'Després, amb Sojorn' : 'Abans';
     state.classList.toggle('is-after', wipe > .5);
-    if (innerWidth < 900) {
-      const k = Math.floor((q - .42) / .075);
-      svcs.forEach(s => s.classList.toggle('in', +s.dataset.i === Math.min(k, 5)));
-    } else svcs.forEach(s => s.classList.toggle('in', q > .42 + (+s.dataset.i) * .07));
-    who.classList.toggle('in', q > .42 + 6 * .07);
+    if (innerWidth <= 900) {
+      // phones: the wipe takes the first stretch, then each service holds for its own stretch of scroll
+      const k = q < .3 ? -1 : Math.min(5, Math.floor((q - .3) / (.66 / 6)));
+      svcs.forEach(s => s.classList.toggle('in', +s.dataset.i === k));
+      svcDots.classList.toggle('on', k >= 0);
+      [...svcDots.children].forEach((d, i) => d.classList.toggle('on', i === k));
+      who.classList.toggle('in', q > .93);
+    } else {
+      svcs.forEach(s => s.classList.toggle('in', q > .42 + (+s.dataset.i) * .07));
+      who.classList.toggle('in', q > .42 + 6 * .07);
+    }
 
 
     // END STACK: the FAQ holds while the contact panel slides over it
