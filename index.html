@@ -585,7 +585,7 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
         <div class="winfo__veil" id="wveil"></div>
         <div class="winfo" id="winfo">
           <h2>Cada web, feta per a <em>la seva casa.</em></h2>
-          <p>Res de plantilles: dissenyem cada web a partir de la casa, les fotos i la manera de rebre de cada família.</p>
+          <p>Cada web amb les fotos, els textos i la manera de rebre de cada casa, i amb la reserva, el registre i la taxa ja connectats.</p>
           <div class="btns"><a class="btn btn--olive" href="#contacte">Demana la teva proposta</a><a class="btn btn--glass" href="#proces">Com la fem</a></div>
         </div>
       </div>
@@ -836,11 +836,11 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
           <li><b>3</b>Reps la proposta per escrit</li>
         </ol>
         <div class="contact__direct">
-          <a href="mailto:hola@sojorn.example"><small>Correu</small>hola@sojorn.example</a>
+          <a href="mailto:carlesserramaza@gmail.com"><small>Correu</small>carlesserramaza@gmail.com</a>
           <a href="#contacte"><small>WhatsApp</small>Escriu-nos un missatge</a>
         </div>
       </div>
-      <form class="form" id="form" novalidate data-endpoint="" action="mailto:hola@sojorn.example" method="post">
+      <form class="form" id="form" novalidate data-endpoint="" action="mailto:carlesserramaza@gmail.com" method="post">
         <div class="fprog" aria-hidden="true"><span id="fprogTxt">Pas 1 de 4</span><i><b id="fprogBar"></b></i></div>
         <div class="fstep on" data-step="0">
           <p class="fq">Com et dius i on et truquem?</p>
@@ -996,9 +996,9 @@ html[data-font="b"] .h2 em,html[data-font="c"] .h2 em{font-style:normal}
         const r = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
         if (!r.ok) throw new Error();
         form.reset(); msg.textContent = `Gràcies, ${d.nom}. Hem rebut la sol·licitud i et trucarem aviat.`; return;
-      } catch { msg.textContent = 'No s\'ha pogut enviar. Escriu-nos a hola@sojorn.example.'; return; }
+      } catch { msg.textContent = 'No s\'ha pogut enviar. Escriu-nos a carlesserramaza@gmail.com.'; return; }
     }
-    location.href = `mailto:hola@sojorn.example?subject=${encodeURIComponent('Proposta per a ' + d.casa)}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:carlesserramaza@gmail.com?subject=${encodeURIComponent('Proposta per a ' + d.casa)}&body=${encodeURIComponent(body)}`;
     msg.textContent = 'S\'ha obert el teu correu amb la sol·licitud preparada. Només cal enviar-la.';
   });
 
